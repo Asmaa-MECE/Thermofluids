@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5f2">
+  <title>Mass and Energy Analysis of Control Volumes | Thermofluids</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../annotation.css">
+</head>
+<body data-mood="flex">
+
+<header class="ch-header">
+  <a class="back" href="../index.html">← All chapters</a>
+  <div class="ch-title">
+    <div>
+      <h1>Mass and Energy Analysis of Control Volumes</h1>
+      <span class="mood-tag tag">Flex mode</span>
+    </div>
+    <div class="ch-meme"><img src="../memes/flex.png" alt="" onerror="this.parentNode.textContent='💪'"></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Chapter sections">
+  <div class="tabs-inner" role="tablist">
+    <button class="tab" role="tab" data-tab="notes">Study notes</button>
+    <button class="tab" role="tab" data-tab="mcq">MCQs</button>
+    <button class="tab" role="tab" data-tab="problems">Problems</button>
+    <button class="tab" role="tab" data-tab="hw">HW</button>
+    <button class="tab" role="tab" data-tab="exam">Exam</button>
+  </div>
+</nav>
+
+<!-- ================= STUDY NOTES ================= -->
+<main>
+<section class="panel" id="notes" role="tabpanel">
+  <h2>Study notes</h2>
+  <div class="note"><b>Sign convention:</b> heat transfer <b>into</b> the control volume is positive, and work <b>produced by</b> the control volume (out) is positive. Write the inlet and exit mass-flow terms explicitly, and only drop heat, work, $\Delta ke$ or $\Delta pe$ when the situation justifies it.</div>
+
+  <h3>0. What is a control volume?</h3>
+  <p>This chapter studies <b>open systems</b>. A control volume (CV) is a selected region in space through which mass may enter or leave. Its boundary is the <b>control surface</b>. Because mass crosses the control surface, energy is carried by the flowing fluid as well as by heat and work.</p>
+  <ul>
+    <li><b>Steady flow:</b> conditions inside the CV do not change with time.</li>
+    <li><b>Unsteady flow:</b> the CV contents change over a finite time interval.</li>
+  </ul>
+
+  <h3>1. Conservation of mass</h3>
+  <p>Mass is conserved. It cannot be created or destroyed in the control volume.</p>
+  <div class="note"><b>Total mass in − Total mass out = Change in mass within the CV</b></div>
+  <p>For a steady-flow process the mass inside the CV stays constant, so the total mass-flow rate entering equals the total leaving.</p>
+  <div class="formula"><div>$$\Sigma\,\dot m_{in}=\Sigma\,\dot m_{out}\qquad(\text{kg/s})$$</div></div>
+  <h3>Single inlet, single exit</h3>
+  <div class="formula"><div>$$\dot m_1=\dot m_2\quad\text{or}\quad\rho_1A_1V_1=\rho_2A_2V_2$$</div><div>$$\dot m=\rho AV=\frac{AV}{v}$$</div></div>
+  <p>This is the continuity equation for a single stream. It applies whether the density changes or not.</p>
+  <h3>Incompressible flow</h3>
+  <p>For constant density the relation can be written with the volume-flow rate, which is area times average velocity.</p>
+  <div class="formula"><div>$$\dot V_1=\dot V_2\quad\text{or}\quad A_1V_1=A_2V_2$$</div></div>
+  <p>When an incompressible fluid flows steadily through a passage, a smaller flow area means a higher average velocity, and vice versa.</p>
+
+  <h3>2. Flow work and the energy of a flowing fluid</h3>
+  <h3>Flow work</h3>
+  <p>In an open system, fluid must be pushed into and out of the control volume. The work needed to push a fluid mass across the control surface is the <b>flow work</b> (flow energy). It is present because fluid crosses the boundary, and it is not a separate shaft-work device.</p>
+  <div class="formula"><div>$$W_{flow}=PV\qquad\text{per unit mass: }Pv$$</div></div>
+    <figure class="fig"><img src="img/ch5cv/p04-flow-work.jpg" alt="Flow work: pushing fluid into and out of the control volume."><figcaption>Flow work: pushing fluid into and out of the control volume.</figcaption></figure>
+  <h3>Enthalpy</h3>
+  <p>Internal energy $u$ and the flow-work term $Pv$ are combined into the property <b>enthalpy</b>.</p>
+  <div class="formula"><div>$$h=u+Pv$$</div><div>$$e=h+\frac{V^2}{2}+gz$$</div></div>
+  <p>A nonflowing fluid has internal, kinetic and potential energy. For a <b>flowing</b> fluid the flow work is already inside $h$. This is why enthalpy is used in control-volume energy analysis.</p>
+
+    <figure class="fig"><img src="img/ch5cv/p05-total-energy.jpg" alt="Total energy of a nonflowing fluid vs a flowing fluid."><figcaption>Total energy of a nonflowing fluid vs a flowing fluid.</figcaption></figure>
+  <h3>3. Energy analysis of steady-flow systems</h3>
+  <p>Under steady operation the energy stored in the CV does not change, so energy entering and leaving balance. Energy crosses the control surface as heat, work or mass flow.</p>
+  <div class="formula"><div>$$\dot E_{in}-\dot E_{out}=0$$</div><div>$$\dot Q-\dot W=\Sigma\,\dot m_{out}\left(h+\frac{V^2}{2}+gz\right)-\Sigma\,\dot m_{in}\left(h+\frac{V^2}{2}+gz\right)$$</div></div>
+  <p>Here $\dot Q$ is the net heat-transfer rate into the CV and $\dot W$ is the net work rate produced by the CV. Each stream has its own mass-flow rate and specific energy.</p>
+    <figure class="fig"><img src="img/ch5cv/p07-steady-energy.jpg" alt="Steady-flow energy equation: net heat in, net work out."><figcaption>Steady-flow energy equation: net heat in, net work out.</figcaption></figure>
+  <h3>Neglecting kinetic and potential energy changes</h3>
+  <div class="formula"><div>$$\dot Q-\dot W=\Sigma\,\dot m_{out}h_{out}-\Sigma\,\dot m_{in}h_{in}$$</div></div>
+  <h3>Single-stream steady-flow relation (per unit mass)</h3>
+  <div class="formula"><div>$$q-w=h_e-h_i$$</div><div>$$q-w=(h_e-h_i)+\frac{V_e^2-V_i^2}{2}+g(z_e-z_i)$$</div></div>
+  <p>The first form holds when $\Delta ke$ and $\Delta pe$ are negligible. Shaft work and electrical work are the usual forms of work. Do not discard heat transfer, velocity change or elevation change unless it is justified.</p>
+
+  <h3>4. Steady-flow engineering devices</h3>
+  <p>Many devices run for long periods under almost constant conditions, so inlet and exit states and the internal operating state do not change with time. They are analysed as steady-flow devices.</p>
+
+    <figure class="fig"><img src="img/ch5cv/p08-gas-turbine-plant.jpg" alt="A land-based gas turbine plant: a real set of steady-flow devices."><figcaption>A land-based gas turbine plant: a real set of steady-flow devices.</figcaption></figure>
+  <figure class="fig"><img src="img/ch5cv/p09-devices-in-out.jpg" alt="Common steady-flow devices: one inlet and one exit, or more than one inlet."><figcaption>Common steady-flow devices: one inlet and one exit, or more than one inlet.</figcaption></figure>
+  <h3>4.1 Nozzles</h3>
+  <p>A nozzle <b>increases the velocity</b> of a fluid at the expense of pressure. Enthalpy decreases while kinetic energy increases. Work, heat transfer and elevation change are normally neglected.</p>
+  <div class="formula"><div>$$h_i+\frac{V_i^2}{2}=h_e+\frac{V_e^2}{2}$$</div></div>
+  <p>Use continuity together with the energy equation to relate area, density, velocity and mass flow. For <b>subsonic</b> flow the nozzle area <b>decreases</b> in the flow direction. For <b>supersonic</b> flow it <b>increases</b>.</p>
+  <figure class="fig"><img src="img/ch5cv/s11-nozzle.jpg" alt="Nozzle continuity and velocity"><figcaption>Nozzle: $A_1>A_2$, so $V_2>V_1$ (liquids and low-speed gas have $\rho_1\approx\rho_2$).</figcaption></figure>
+
+    <figure class="fig"><img src="img/ch5cv/p11-nozzle-diffuser.jpg" alt="Nozzles and diffusers cause large changes in velocity and kinetic energy."><figcaption>Nozzles and diffusers cause large changes in velocity and kinetic energy.</figcaption></figure>
+  <figure class="fig"><img src="img/ch5cv/p15-nozzle-1st-law.jpg" alt="First-law analysis of nozzles and diffusers."><figcaption>First-law analysis of nozzles and diffusers.</figcaption></figure>
+  <h3>4.2 Diffusers</h3>
+  <p>A diffuser <b>slows</b> a fluid down and so <b>raises its pressure</b>. The loss of kinetic energy appears as a rise in pressure and enthalpy. For subsonic flow the diffuser area <b>increases</b> in the flow direction. For supersonic flow the reverse applies.</p>
+  <figure class="fig"><img src="img/ch5cv/s12-diffuser.jpg" alt="Diffuser continuity and velocity"><figcaption>Diffuser: $A_1&lt;A_2$, so $V_2&lt;V_1$.</figcaption></figure>
+
+  <h3>4.3 Turbines</h3>
+  <p>A turbine <b>produces work</b>. The fluid acts on blades attached to a shaft, the shaft rotates, and the fluid's temperature and pressure fall. For an insulated turbine, heat transfer is negligible, and $\Delta ke$, $\Delta pe$ are often small.</p>
+  <div class="formula"><div>$$w_{out}\approx h_i-h_e$$</div></div>
+  <figure class="fig"><img src="img/ch5cv/s31-turbine.jpg" alt="Turbine concept"><figcaption>Turbine concept.</figcaption></figure>
+
+  <h3>4.4 Compressors</h3>
+  <p>A compressor <b>raises the pressure</b> of a fluid by adding work through a rotating shaft. It needs work input, whereas a turbine produces work. Compressors are often insulated, but some use internal cooling.</p>
+  <div class="formula"><div>$$w_{in}\approx h_e-h_i$$</div></div>
+  <figure class="fig"><img src="img/ch5cv/s33-compressor.jpg" alt="Compressor concept"><figcaption>Compressor concept.</figcaption></figure>
+
+    <figure class="fig"><img src="img/ch5cv/p36-turbine-compressor.jpg" alt="Turbines and compressors: work yes, heat and elevation usually no."><figcaption>Turbines and compressors: work yes, heat and elevation usually no.</figcaption></figure>
+  <h3>4.5 Throttling valves</h3>
+  <p>A throttling valve is a flow-restricting device that causes a large pressure drop. It is small, so the flow is assumed adiabatic: there is not enough time or area for effective heat transfer. With no shaft work and negligible $\Delta ke$, $\Delta pe$, inlet and exit enthalpy are equal, so a throttling device is <b>isenthalpic</b>.</p>
+  <div class="formula"><div>$$h_e=h_i$$</div></div>
+  <p>The pressure drop is often accompanied by a big temperature drop, which is why throttling devices are used in refrigeration and air conditioning. A throttling valve differs from a turbine because it produces no shaft work.</p>
+  <figure class="fig"><img src="img/ch5cv/s46-throttling.jpg" alt="Throttling valve concept"><figcaption>Throttling valve: adjustable valve, porous plug, capillary tube.</figcaption></figure>
+
+    <figure class="fig"><img src="img/ch5cv/p48-throttle-checklist.jpg" alt="Throttling valve: no work, usually no heat, h_e=h_i."><figcaption>Throttling valve: no work, usually no heat, $h_e=h_i$.</figcaption></figure>
+  <figure class="fig"><img src="img/ch5cv/p49-throttle-effect.jpg" alt="Throttling valves cause a large pressure drop and often a large temperature drop."><figcaption>Throttling valves cause a large pressure drop and often a large temperature drop.</figcaption></figure>
+  <h3>4.6 Mixing chambers</h3>
+  <p>Mixing two or more streams is common. A mixing chamber need not be a separate vessel: a T-elbow or Y-elbow where hot and cold water meet is one. It has several inlets and usually one exit. When heat, work, $\Delta ke$ and $\Delta pe$ are negligible, inlet and exit enthalpy-flow rates are equal.</p>
+  <div class="formula"><div>$$\Sigma\,\dot m_{in}=\Sigma\,\dot m_{out}$$</div><div>$$\Sigma\,\dot m_{in}h_{in}=\Sigma\,\dot m_{out}h_{out}$$</div></div>
+  <p>The single-inlet, single-exit form is <b>not</b> enough here, because more than one stream enters.</p>
+  <figure class="fig"><img src="img/ch5cv/s51-mixing.jpg" alt="Mixing chamber concept"><figcaption>A T-elbow acts as a mixing chamber.</figcaption></figure>
+
+    <figure class="fig"><img src="img/ch5cv/p55-mixing-checklist.jpg" alt="Mixing chamber: more than one inlet, and the same checklist of assumptions."><figcaption>Mixing chamber: more than one inlet, and the same checklist of assumptions.</figcaption></figure>
+  <figure class="fig"><img src="img/ch5cv/p56-mixing-balances.jpg" alt="Mixing chamber: material balance and energy balance."><figcaption>Mixing chamber: material balance and energy balance.</figcaption></figure>
+  <h3>4.7 Heat exchangers</h3>
+  <p>A heat exchanger is a device where two moving fluids exchange heat <b>without mixing</b>. The analysis depends on how you draw the control volume.</p>
+  <ul>
+    <li><b>Entire heat exchanger as the CV:</b> both streams are inside. Each stream has equal inlet and outlet mass flow. With no heat exchange with the surroundings and no work, total enthalpy flow in equals total enthalpy flow out.</li>
+    <li><b>One stream as the CV:</b> only that stream is inside. Its inlet and outlet mass flows are equal, and the heat transferred to or from it appears explicitly.</li>
+  </ul>
+  <div class="formula"><div>$$\text{Entire HX: }\Sigma\,\dot m_{in}h_{in}=\Sigma\,\dot m_{out}h_{out}$$</div><div>$$\text{One stream: }\dot Q=\dot m\,(h_{out}-h_{in})$$</div></div>
+  <figure class="fig"><img src="img/ch5cv/s60-heat-exchanger.jpg" alt="Heat exchanger concept"><figcaption>Heat exchanger: two fluids exchange heat without mixing.</figcaption></figure>
+
+    <figure class="fig"><img src="img/ch5cv/p62-hx-cv.jpg" alt="Heat exchanger: the analysis depends on how the system is defined."><figcaption>Heat exchanger: the analysis depends on how the system is defined.</figcaption></figure>
+  <figure class="fig"><img src="img/ch5cv/p63-hx-entire.jpg" alt="System (a): the entire heat exchanger."><figcaption>System (a): the entire heat exchanger.</figcaption></figure>
+  <figure class="fig"><img src="img/ch5cv/p64-hx-single.jpg" alt="System (b): a single stream."><figcaption>System (b): a single stream.</figcaption></figure>
+  <h3>4.8 Pipe and duct flow</h3>
+  <p>Pipes and ducts carry liquids and gases, and the flow is usually steady, so the steady-flow mass and energy balances apply. For one inlet and one exit, continuity relates mass flow, density, area and average velocity. Choose the energy balance according to whether heat transfer, work, velocity change or elevation change matters.</p>
+
+    <figure class="fig"><img src="img/ch5cv/p68-pipe-duct.jpg" alt="Pipe and duct flow: heat loss, and possibly more than one form of work."><figcaption>Pipe and duct flow: heat loss, and possibly more than one form of work.</figcaption></figure>
+  <h3>5. Property tables used in control-volume analysis</h3>
+  <p>The energy equations need properties such as specific volume and enthalpy. The lecture uses the steam tables and ties each thermodynamic region to a table.</p>
+    <figure class="fig"><img src="img/ch5cv/p26-sat-dome.jpg" alt="Saturated liquid-vapor regions on the P-v and T-v diagrams."><figcaption>Saturated liquid-vapor regions on the P-v and T-v diagrams.</figcaption></figure>
+  <h3>Saturated liquid and saturated vapor (Tables A-4 and A-5)</h3>
+  <p>A saturated liquid-vapor mixture lies under the saturation dome on a P-v or T-v diagram. Use the temperature table (A-4) or the pressure table (A-5), whichever matches the known property.</p>
+  <div class="formula"><div>$$v_{fg}=v_g-v_f\qquad h_{fg}=h_g-h_f$$</div></div>
+  <p>Subscript $f$ is saturated liquid, $g$ is saturated vapor, and $fg$ is the difference. The enthalpy of vaporization $h_{fg}$ is also called latent heat: the energy needed to vaporize a unit mass of saturated liquid at a given temperature or pressure.</p>
+  <figure class="fig"><img src="img/ch5cv/s26-table-a4.jpg" alt="Saturated water table A-4"><figcaption>Saturated liquid-vapor region and Table A-4.</figcaption></figure>
+    <figure class="fig"><img src="img/ch5cv/p28-table-a5.jpg" alt="Saturated water pressure table (Table A-5) and the property differences."><figcaption>Saturated water pressure table (Table A-5) and the property differences.</figcaption></figure>
+  <h3>Superheated vapor (Table A-6)</h3>
+  <p>To the right of the saturated-vapor line the substance is superheated vapor, a single phase.</p>
+  <figure class="fig"><img src="img/ch5cv/s28-table-a6.jpg" alt="Superheated water table A-6"><figcaption>Superheated vapor region and Table A-6.</figcaption></figure>
+  <h3>Compressed liquid (Table A-7)</h3>
+  <p>To the left of the saturated-liquid line the substance is compressed liquid.</p>
+  <figure class="fig"><img src="img/ch5cv/s29-table-a7.jpg" alt="Compressed liquid table A-7"><figcaption>Compressed-liquid region and Table A-7.</figcaption></figure>
+  <h3>Approximation for compressed liquids</h3>
+  <p>If compressed-liquid data are not available, use the saturated-liquid value at the <b>same temperature</b>.</p>
+  <div class="formula"><div>$$y\approx y_{f\,@\,T}$$</div></div>
+  <div class="note"><b>Match the temperature, not the pressure.</b> Liquid properties barely change with pressure under moderate compression, but they do change with temperature.</div>
+
+    <figure class="fig"><img src="img/ch5cv/p31-compressed-approx.jpg" alt="Compressed liquid approximation: use y_f at the same temperature, not the same pressure."><figcaption>Compressed liquid approximation: use $y_f$ at the same temperature, not the same pressure.</figcaption></figure>
+  <h3>6. Energy analysis of unsteady-flow processes</h3>
+  <p>Unlike steady flow, an unsteady-flow process starts and ends over a <b>finite time</b>. The mass and properties inside the CV can change with time, so we work with the total change over a time interval $\Delta t$ instead of rates. Examples: charging a rigid vessel from a supply line, discharging a pressurized vessel, inflating a tire or balloon, and cooking in a pressure cooker.</p>
+  <figure class="fig"><img src="img/ch5cv/s73-unsteady.jpg" alt="Unsteady-flow processes"><figcaption>Unsteady flow works with changes over a time interval.</figcaption></figure>
+
+    <figure class="fig"><img src="img/ch5cv/p75-unsteady-examples.jpg" alt="Familiar unsteady-flow processes."><figcaption>Familiar unsteady-flow processes.</figcaption></figure>
+  <h3>Uniform State–Uniform Flow (USUF) model</h3>
+  <p><b>Assumption 1: uniform state over the CV.</b> The state of the mass inside the CV may change with time, but uniformly. At any instant the properties are the same everywhere in the CV. They can differ between the initial and final states.</p>
+  <figure class="fig"><img src="img/ch5cv/s76-uniform-state.jpg" alt="Uniform state assumption"><figcaption>Uniform state: the balloon is at one temperature at each instant.</figcaption></figure>
+  <p><b>Assumption 2: uniform and steady flow at inlets and exits.</b> <i>Uniform</i> means properties do not change over the cross section. <i>Steady</i> means they do not change with time. One representative set of properties then describes each inlet or exit.</p>
+  <figure class="fig"><img src="img/ch5cv/s78-uniform-flow.jpg" alt="Uniform flow at inlets and exits"><figcaption>Uniform, steady flow at an inlet or exit.</figcaption></figure>
+
+  <h3>General unsteady-flow mass balance</h3>
+  <div class="formula"><div>$$\Sigma\,m_{in}-\Sigma\,m_{out}=m_2-m_1$$</div></div>
+  <p>$m_1$ is the mass in the CV at the initial state and $m_2$ at the final state.</p>
+  <h3>General unsteady-flow energy balance</h3>
+  <div class="formula"><div>$$Q-W+\Sigma\,m_{in}\left(h+\frac{V^2}{2}+gz\right)-\Sigma\,m_{out}\left(h+\frac{V^2}{2}+gz\right)=\Delta E_{CV}$$</div></div>
+  <p>$\Delta E_{CV}$ includes changes in internal, kinetic and potential energy. When the CV contents have negligible kinetic and potential energy, it reduces to the change in internal energy.</p>
+  <div class="formula"><div>$$\Delta E_{CV}=\Delta U=m_2u_2-m_1u_1$$</div></div>
+  <p>If the stream kinetic and potential energies are also negligible:</p>
+  <div class="formula"><div>$$Q-W+\Sigma\,m_{in}h_{in}-\Sigma\,m_{out}h_{out}=m_2u_2-m_1u_1$$</div></div>
+  <p>Remove terms only when the physical process justifies it.</p>
+
+    <figure class="fig"><img src="img/ch5cv/p81-delta-ecv.jpg" alt="Change in the energy stored in the control volume."><figcaption>Change in the energy stored in the control volume.</figcaption></figure>
+  <figure class="fig"><img src="img/ch5cv/p82-unsteady-energy.jpg" alt="Unsteady energy balance with negligible flow ke and pe."><figcaption>Unsteady energy balance with negligible flow $ke$ and $pe$.</figcaption></figure>
+  <h3>Charging a vessel</h3>
+  <p>Mass enters, none leaves, and the vessel starts empty, so the mass that enters equals the final mass. For the insulated, no-work charging model, $Q=W=0$ and the initial stored energy is zero.</p>
+  <div class="formula"><div>$$m_{in}=m_2$$</div><div>$$m_{in}h_{in}=m_2u_2\ \Rightarrow\ h_{in}=u_2$$</div></div>
+  <p>Because $h=u+Pv$, the energy used to push fluid into the vessel is carried in as flow energy and becomes internal energy of the stored fluid. That can make the final tank temperature <b>higher than the inlet temperature</b>.</p>
+
+    <figure class="fig"><img src="img/ch5cv/p83-charging-mass.jpg" alt="Charging problems: mass balance."><figcaption>Charging problems: mass balance.</figcaption></figure>
+  <figure class="fig"><img src="img/ch5cv/p84-charging-energy.jpg" alt="Charging problems: energy balance."><figcaption>Charging problems: energy balance.</figcaption></figure>
+  <figure class="fig"><img src="img/ch5cv/p85-charging-result.jpg" alt="Charging result: h_i=u_2, so the tank ends hotter than the supply."><figcaption>Charging result: $h_i=u_2$, so the tank ends hotter than the supply.</figcaption></figure>
+  <h3>Discharging a vessel</h3>
+  <p>In the lecture's simplified model the mass that leaves equals the initial mass in the vessel, and the energy relation gives $h_{out}=u_1$.</p>
+  <div class="formula"><div>$$m_{out}=m_1\qquad h_{out}=u_1$$</div></div>
+  <p>Because exit enthalpy includes flow work, energy is needed to push fluid out. That energy comes from the air left in the vessel, which therefore loses energy as discharge proceeds.</p>
+    <figure class="fig"><img src="img/ch5cv/p78-discharging-can.jpg" alt="Discharging a pressurized can."><figcaption>Discharging a pressurized can.</figcaption></figure>
+  <figure class="fig"><img src="img/ch5cv/p86-discharging.jpg" alt="Discharging problems: mass and energy balance."><figcaption>Discharging problems: mass and energy balance.</figcaption></figure>
+  <h3>Changing exit conditions: average exit enthalpy</h3>
+  <p>Air escaping from a can gets colder with time, so the exit properties are not constant. For an overall balance the lecture uses a representative average exit enthalpy.</p>
+  <div class="formula"><div>$$h_{avg,e}=\frac{h_{e,1}+h_{e,2}}{2}$$</div></div>
+  <p>This averaging is tied to the lecture's treatment of changing exit conditions. It does not mean every unsteady process has a linearly varying exit enthalpy.</p>
+
+    <figure class="fig"><img src="img/ch5cv/p87-avg-enthalpy.jpg" alt="Exit temperature falls during discharge, so an average exit enthalpy is used."><figcaption>Exit temperature falls during discharge, so an average exit enthalpy is used.</figcaption></figure>
+  <h3>7. Key distinctions across the chapter</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Concept</th><th>Meaning / key point</th></tr>
+    <tr><td>Steady flow</td><td>CV conditions do not change with time; mass and energy flow rates balance.</td></tr>
+    <tr><td>Unsteady flow</td><td>Occurs over a finite interval; mass and stored energy can change.</td></tr>
+    <tr><td>Flow work</td><td>Work to push fluid across the control surface; $Pv$ per unit mass.</td></tr>
+    <tr><td>Enthalpy</td><td>$h=u+Pv$; includes flow work in the energy of a flowing fluid.</td></tr>
+    <tr><td>Nozzle</td><td>Increases velocity; enthalpy is converted into kinetic energy.</td></tr>
+    <tr><td>Diffuser</td><td>Slows the fluid and increases pressure.</td></tr>
+    <tr><td>Turbine</td><td>Produces shaft work from the fluid.</td></tr>
+    <tr><td>Compressor</td><td>Needs work input to raise pressure.</td></tr>
+    <tr><td>Throttling valve</td><td>Reduces pressure; modelled as adiabatic, no work, isenthalpic.</td></tr>
+    <tr><td>Mixing chamber</td><td>Combines several inlet streams; use multi-stream mass and energy balances.</td></tr>
+    <tr><td>Heat exchanger</td><td>Two streams exchange heat without mixing; analysis depends on the CV boundary.</td></tr>
+    <tr><td>USUF model</td><td>Uniform state in the CV, and uniform, steady flow at each inlet and exit.</td></tr>
+  </table></div>
+
+  <h3>8. Equation reference</h3>
+  <p>Use the general equation first, then apply the assumptions that match the device or process.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Topic</th><th>Equation</th></tr>
+    <tr><td>Steady mass</td><td>$\Sigma\,\dot m_{in}=\Sigma\,\dot m_{out}$</td></tr>
+    <tr><td>Single-stream continuity</td><td>$\dot m=\rho AV=\dfrac{AV}{v}$</td></tr>
+    <tr><td>Incompressible continuity</td><td>$A_1V_1=A_2V_2$</td></tr>
+    <tr><td>Flow work</td><td>$W_{flow}=PV$</td></tr>
+    <tr><td>Enthalpy</td><td>$h=u+Pv$</td></tr>
+    <tr><td>Flowing-fluid energy</td><td>$e=h+\dfrac{V^2}{2}+gz$</td></tr>
+    <tr><td>Steady-flow energy</td><td>$\dot Q-\dot W=\Sigma\,\dot m_{out}\left(h+\frac{V^2}{2}+gz\right)-\Sigma\,\dot m_{in}\left(h+\frac{V^2}{2}+gz\right)$</td></tr>
+    <tr><td>Single stream, per unit mass</td><td>$q-w=h_e-h_i$ (if $\Delta ke$ and $\Delta pe$ are negligible)</td></tr>
+    <tr><td>Throttling</td><td>$h_e=h_i$ (usual idealized assumptions)</td></tr>
+    <tr><td>Saturated differences</td><td>$v_{fg}=v_g-v_f$; $h_{fg}=h_g-h_f$</td></tr>
+    <tr><td>Unsteady mass</td><td>$\Sigma\,m_{in}-\Sigma\,m_{out}=m_2-m_1$</td></tr>
+    <tr><td>Unsteady energy</td><td>$Q-W+\Sigma\,m_{in}h_{in}-\Sigma\,m_{out}h_{out}=m_2u_2-m_1u_1$ (when flow and CV $ke$, $pe$ are negligible)</td></tr>
+  </table></div>
+
+  <h3>9. Exam traps</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Question</th><th>Answer</th></tr>
+    <tr><td>Why use enthalpy instead of internal energy for a flowing fluid?</td><td>Because $h=u+Pv$ already includes the flow work.</td></tr>
+    <tr><td>Which table for a compressed liquid with no data?</td><td>Saturated-liquid value at the <b>same temperature</b>, not the same pressure.</td></tr>
+    <tr><td>Is a throttling valve a turbine?</td><td>No. It produces no shaft work and $h_e=h_i$.</td></tr>
+    <tr><td>Does a nozzle or diffuser do work?</td><td>No. They normally have $\dot W=0$ and the change is in kinetic energy.</td></tr>
+    <tr><td>Single-inlet form for a mixing chamber?</td><td>Not enough. Sum over all inlet streams.</td></tr>
+    <tr><td>Heat exchanger: which CV?</td><td>Whole HX: no heat to surroundings. One stream: $\dot Q$ appears explicitly.</td></tr>
+    <tr><td>Subsonic nozzle area?</td><td>Decreases along the flow. For supersonic it increases.</td></tr>
+    <tr><td>Can the tank end up hotter than the supply line when charging?</td><td>Yes. $h_{in}=u_2$, so flow work raises the internal energy.</td></tr>
+    <tr><td>Units for kinetic energy?</td><td>$V^2/2$ is in m²/s²; divide by 1000 to get kJ/kg.</td></tr>
+  </table></div>
+
+  <div class="note"><b>Study strategy:</b> start from the general steady-flow energy equation, then cross out heat, work, $\Delta ke$ and $\Delta pe$ only when the device allows it. Look up $h$ with the right table for the region (sat. mixture, superheated, compressed liquid), and for unsteady problems always write both the mass balance and the energy balance first.</div>
+</section>
+
+<!-- ================= MCQ ================= -->
+<section class="panel" id="mcq" role="tabpanel" hidden>
+  <h2>Multiple choice questions</h2>
+  <p>Tap an answer to see if you got it right.</p>
+  <div id="mcq-list"></div>
+</section>
+
+<!-- ================= PROBLEMS ================= -->
+<section class="panel" id="problems" role="tabpanel" hidden>
+  <h2>Problems</h2>
+  <p>Try each one on paper first, then open the solution.</p>
+  <div id="problem-list"></div>
+</section>
+
+<!-- ================= HW ================= -->
+<section class="panel" id="hw" role="tabpanel" hidden>
+  <h2>Homework</h2>
+  <div id="hw-list"><div class="empty">No homework problems yet. They will show up here once they are added.</div></div>
+</section>
+
+<!-- ================= EXAM ================= -->
+<section class="panel" id="exam" role="tabpanel" hidden>
+  <h2>Exam</h2>
+  <p id="exam-info"></p>
+  <button class="btn" id="exam-btn" type="button">Generate a new exam</button>
+  <div id="exam-out"></div>
+</section>
+</main>
+
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/auto-render.min.js"></script>
+<script src="chapter-5-cv-data.js"></script>
+<script src="chapter.js"></script>
+<script src="chapter-5-hw.js"></script>
+<script src="../annotation-engine.js" defer></script>
+</body>
+</html>
