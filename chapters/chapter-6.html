@@ -30,7 +30,9 @@
     <button class="tab" role="tab" data-tab="notes">Study notes</button>
     <button class="tab" role="tab" data-tab="mcq">MCQs</button>
     <button class="tab" role="tab" data-tab="problems">Problems</button>
+    <button class="tab" role="tab" data-tab="hw">HW</button>
     <button class="tab" role="tab" data-tab="exam">Exam</button>
+
   </div>
 </nav>
 
@@ -48,7 +50,7 @@
     <li>Work converts completely into heat, but heat converts into work only through special devices and only partly.</li>
   </ul>
   <div class="note"><b>Core distinction:</b> First Law = energy quantity (conservation). Second Law = direction, feasibility and performance limits.</div>
-  <figure class="fig"><img src="img/ch5/s02-coffee.jpg" alt="Hot coffee losing heat to a cooler room"><figcaption>Hot coffee and the direction of heat flow.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s02-coffee.jpg" alt="Hot coffee losing heat to a cooler room"><figcaption>Hot coffee and the direction of heat flow.</figcaption></figure>
 
   <h3>2. Thermal energy reservoir</h3>
   <p>A thermal energy reservoir is a body that can give or take heat without a significant change in its own temperature. It has a very large thermal capacity compared with the heat exchanged.</p>
@@ -57,11 +59,11 @@
     <li><b>Sink:</b> a reservoir that absorbs heat.</li>
     <li>Examples: solar energy, an oil furnace, the atmosphere, lakes, oceans, a two-phase system changing phase, room air when the heat exchanged is small.</li>
   </ul>
-  <figure class="fig"><img src="img/ch5/s05-reservoir.jpg" alt="Thermal energy source and sink"><figcaption>Source and sink.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s05-reservoir.jpg" alt="Thermal energy source and sink"><figcaption>Source and sink.</figcaption></figure>
 
   <h3>3. Heat engines</h3>
   <p>A heat engine is a cyclic device. It receives heat $Q_H$ from a high-temperature source, converts part of it into net work, and rejects the rest, $Q_L$, to a low-temperature sink. The working fluid returns to its initial state every cycle.</p>
-  <figure class="fig"><img src="img/ch5/s09-heat-engine.jpg" alt="Heat engine energy flow"><figcaption>Heat engine energy-flow diagram.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s09-heat-engine.jpg" alt="Heat engine energy flow"><figcaption>Heat engine energy-flow diagram.</figcaption></figure>
   <p>Examples: piston-cylinder devices, automobile and diesel engines, gas turbines, steam power plants (pump, boiler, turbine, condenser).</p>
   <h3>Energy balance for a cycle</h3>
   <p>Closed system: $Q - W = \Delta U$. Over a full cycle $\Delta U = 0$, so net heat equals net work.</p>
@@ -70,7 +72,7 @@
   <div class="formula"><div>$$\eta_{\text{th}} = \frac{W_{\text{net,out}}}{Q_H} = \frac{Q_H - Q_L}{Q_H} = 1 - \frac{Q_L}{Q_H}$$</div></div>
   <p>Efficiency is below 100% because the engine must reject heat to a cold sink to complete the cycle. This holds even for ideal engines, not only because of friction. Typical values from the lecture: automobile engine about 25%, diesel about 35%, gas turbine about 40%, steam power plant about 50%.</p>
   <div class="note"><b>Example:</b> $Q_H = 100$ kJ and $W_{\text{net}} = 15$ kJ, so $Q_L = 100 - 15 = 85$ kJ must be rejected. It cannot go back to the hot reservoir. A cold sink is required.</div>
-  <figure class="fig"><img src="img/ch5/s17-reject-heat.jpg" alt="Why a heat engine must reject heat"><figcaption>A heat-engine cycle cannot be completed without rejecting heat to a low-temperature sink.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s17-reject-heat.jpg" alt="Why a heat engine must reject heat"><figcaption>A heat-engine cycle cannot be completed without rejecting heat to a low-temperature sink.</figcaption></figure>
 
   <h3>4. Kelvin–Planck statement</h3>
   <div class="note">It is impossible for any device operating in a cycle to receive heat from a single reservoir and produce a net amount of work.</div>
@@ -85,11 +87,11 @@
   <p>Heat does not flow from cold to hot by itself. Refrigerators and heat pumps use work input to move it that way. Same principle, different objective.</p>
   <h3>Refrigerator</h3>
   <p>Removes $Q_L$ from a cold space and rejects $Q_H$ to the warm surroundings using work $W_{\text{in}}$.</p>
-  <figure class="fig"><img src="img/ch5/s24-refrigerator.jpg" alt="Refrigerator energy flow"><figcaption>Refrigerator energy-flow diagram.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s24-refrigerator.jpg" alt="Refrigerator energy flow"><figcaption>Refrigerator energy-flow diagram.</figcaption></figure>
   <div class="formula"><div>$$Q_H = Q_L + W_{\text{in}} \qquad W_{\text{in}} = Q_H - Q_L$$</div><div>$$\text{COP}_R = \frac{Q_L}{W_{\text{in}}} = \frac{Q_L}{Q_H - Q_L}$$</div><div>$$\text{COP}_R = \frac{1}{Q_H/Q_L - 1}$$</div></div>
   <h3>Heat pump</h3>
   <p>Delivers $Q_H$ to a warm space, extracting $Q_L$ from a cooler environment with work $W_{\text{in}}$.</p>
-  <figure class="fig"><img src="img/ch5/s29-heat-pump.jpg" alt="Heat pump energy flow"><figcaption>Heat-pump energy-flow diagram.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s29-heat-pump.jpg" alt="Heat pump energy flow"><figcaption>Heat-pump energy-flow diagram.</figcaption></figure>
   <div class="formula"><div>$$\text{COP}_{HP} = \frac{Q_H}{W_{\text{in}}} = \frac{Q_H}{Q_H - Q_L}$$</div><div>$$\text{COP}_{HP} = \frac{1}{1 - Q_L/Q_H}$$</div><div>$$\text{COP}_{HP} = \text{COP}_R + 1$$</div></div>
   <p>COP can exceed 1 because the device moves heat. It does not turn work directly into an equal amount of heat.</p>
   <div class="table-wrap"><table><tr><th>Feature</th><th>Refrigerator</th><th>Heat pump</th></tr><tr><td>Objective</td><td>Remove heat from cold space</td><td>Deliver heat to warm space</td></tr><tr><td>Desired effect</td><td>$Q_L$</td><td>$Q_H$</td></tr><tr><td>Performance</td><td>$\text{COP}_R = Q_L / W_{\text{in}}$</td><td>$\text{COP}_{HP} = Q_H / W_{\text{in}}$</td></tr></table></div>
@@ -101,7 +103,7 @@
     <li><b>If Kelvin–Planck is violated:</b> an engine turns heat from one reservoir entirely into work. That work drives a refrigerator, so heat moves cold to hot with no net work. This violates Clausius.</li>
     <li><b>If Clausius is violated:</b> a refrigerator moves heat cold to hot without work. Coupled to an ordinary engine, the pair turns heat from one reservoir entirely into work. This violates Kelvin–Planck.</li>
   </ul>
-  <figure class="fig"><img src="img/ch5/s37-equivalence.jpg" alt="Equivalence of Kelvin-Planck and Clausius"><figcaption>Equivalence of the two statements.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s37-equivalence.jpg" alt="Equivalence of Kelvin-Planck and Clausius"><figcaption>Equivalence of the two statements.</figcaption></figure>
 
   <h3>7. Perpetual motion machines</h3>
   <div class="table-wrap"><table>
@@ -115,13 +117,13 @@
   <p><b>Irreversible:</b> reversing it leaves a trace. The causes are called irreversibilities.</p>
   <h3>Four major irreversibilities</h3>
   <p><b>1. Friction.</b> Work overcomes friction and becomes heat. Reversing the motion makes still more heat, so heat must be rejected to restore the original condition. Compressing gas with friction is irreversible too.</p>
-  <figure class="fig"><img src="img/ch5/s48-friction.jpg" alt="Friction"><figcaption>Friction.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s48-friction.jpg" alt="Friction"><figcaption>Friction.</figcaption></figure>
   <p><b>2. Unrestrained (free) expansion.</b> Gas expands into a vacuum, so boundary work $W = 0$. Restoring the pressure and temperature needs work from the surroundings.</p>
-  <figure class="fig"><img src="img/ch5/s49-free-expansion.jpg" alt="Unrestrained expansion"><figcaption>Unrestrained expansion.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s49-free-expansion.jpg" alt="Unrestrained expansion"><figcaption>Unrestrained expansion.</figcaption></figure>
   <p><b>3. Mixing of gases.</b> Gases mix by themselves. Separating them takes work from the surroundings.</p>
-  <figure class="fig"><img src="img/ch5/s50-mixing.jpg" alt="Mixing of two gases"><figcaption>Mixing of two gases.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s50-mixing.jpg" alt="Mixing of two gases"><figcaption>Mixing of two gases.</figcaption></figure>
   <p><b>4. Heat transfer through a finite temperature difference.</b> Heat flows from $T_H$ to $T_L$. Reversing it needs a refrigerator and work, which leaves an effect on the surroundings.</p>
-  <figure class="fig"><img src="img/ch5/s51-finite-dT.jpg" alt="Heat transfer across a finite temperature difference"><figcaption>Heat transfer across a finite temperature difference.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s51-finite-dT.jpg" alt="Heat transfer across a finite temperature difference"><figcaption>Heat transfer across a finite temperature difference.</figcaption></figure>
 
   <h3>Internally, externally and totally reversible</h3>
   <ul>
@@ -129,20 +131,20 @@
     <li><b>Externally reversible:</b> no irreversibility outside the boundary, in the surroundings.</li>
     <li><b>Totally reversible:</b> no irreversibility inside or outside.</li>
   </ul>
-  <figure class="fig"><img src="img/ch5/s52-reversibility.jpg" alt="Internally and externally reversible processes"><figcaption>Internally and externally reversible processes.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s52-reversibility.jpg" alt="Internally and externally reversible processes"><figcaption>Internally and externally reversible processes.</figcaption></figure>
   <p>For reversible heat transfer the driving temperature difference must be infinitesimal ($\Delta T \to 0$). A finite $\Delta T$ is irreversible. An adiabatic process has $Q = 0$, but it is not automatically reversible, because friction can still act. A reversible adiabatic process has no irreversibilities at all.</p>
 
   <h3>9. Carnot cycle</h3>
   <p>The Carnot cycle is an ideal cycle of four reversible processes (Nicolas Sadi Carnot, 1796–1832). Between two temperature limits it gives the maximum net work for an engine and the minimum work input for a refrigerator or heat pump.</p>
   <h3>Four processes of the Carnot heat engine</h3>
   <p><b>1–2: Reversible isothermal heat addition.</b> The gas expands at constant $T_H$ and receives $Q_H$.</p>
-  <figure class="fig"><img src="img/ch5/s55-carnot-1-2.jpg" alt="Carnot process 1-2"><figcaption>Process 1–2.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s55-carnot-1-2.jpg" alt="Carnot process 1-2"><figcaption>Process 1–2.</figcaption></figure>
   <p><b>2–3: Reversible adiabatic expansion.</b> Insulated. The gas does work, $Q = 0$, and $T$ falls from $T_H$ to $T_L$.</p>
-  <figure class="fig"><img src="img/ch5/s56-carnot-2-3.jpg" alt="Carnot process 2-3"><figcaption>Process 2–3.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s56-carnot-2-3.jpg" alt="Carnot process 2-3"><figcaption>Process 2–3.</figcaption></figure>
   <p><b>3–4: Reversible isothermal heat rejection.</b> The gas is compressed at constant $T_L$ and rejects $Q_L$.</p>
-  <figure class="fig"><img src="img/ch5/s57-carnot-3-4.jpg" alt="Carnot process 3-4"><figcaption>Process 3–4.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s57-carnot-3-4.jpg" alt="Carnot process 3-4"><figcaption>Process 3–4.</figcaption></figure>
   <p><b>4–1: Reversible adiabatic compression.</b> Insulated. $Q = 0$ and $T$ rises from $T_L$ to $T_H$, back to state 1.</p>
-  <figure class="fig"><img src="img/ch5/s58-carnot-4-1.jpg" alt="Carnot process 4-1"><figcaption>Process 4–1.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s58-carnot-4-1.jpg" alt="Carnot process 4-1"><figcaption>Process 4–1.</figcaption></figure>
   <div class="table-wrap"><table>
     <tr><th>Process</th><th>Type</th><th>Heat transfer</th><th>Temperature</th></tr>
     <tr><td>1–2</td><td>Isothermal expansion</td><td>$Q_H$ added</td><td>Constant at $T_H$</td></tr>
@@ -151,7 +153,7 @@
     <tr><td>4–1</td><td>Adiabatic compression</td><td>Q = 0</td><td>$T_L$ rises to $T_H$</td></tr>
   </table></div>
   <p>Net work is the area enclosed by the cycle on the P–V diagram.</p>
-  <figure class="fig"><img src="img/ch5/s59-carnot-pv.jpg" alt="Carnot cycle P-V diagram"><figcaption>Carnot cycle on a P–V diagram.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s59-carnot-pv.jpg" alt="Carnot cycle P-V diagram"><figcaption>Carnot cycle on a P–V diagram.</figcaption></figure>
 
   <h3>Reversed Carnot cycle</h3>
   <p>Run backwards, the cycle is a refrigerator or heat pump. It needs net work input to move heat from the cold reservoir to the hot one.</p>
@@ -161,7 +163,7 @@
     <li>3–4: adiabatic compression, $T$ rises to $T_H$.</li>
     <li>4–1: isothermal compression, rejecting $Q_H$.</li>
   </ul>
-  <figure class="fig"><img src="img/ch5/s61-reversed-carnot.jpg" alt="Reversed Carnot cycle"><figcaption>Reversed Carnot cycle.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s61-reversed-carnot.jpg" alt="Reversed Carnot cycle"><figcaption>Reversed Carnot cycle.</figcaption></figure>
 
   <h3>10. Carnot principles</h3>
   <div class="table-wrap"><table>
@@ -172,7 +174,7 @@
   <h3>11. Thermodynamic temperature scale</h3>
   <p>The second principle means the heat ratio of a reversible engine depends only on the reservoir temperatures. A scale independent of any substance is a thermodynamic scale. The Kelvin scale is that scale.</p>
   <div class="formula"><div>$$\left(\frac{Q_H}{Q_L}\right)_{\text{rev}} = \frac{T_H}{T_L}$$</div><div>$$T\,(\text{K}) = T\,(^\circ\text{C}) + 273.15$$</div></div>
-  <figure class="fig"><img src="img/ch5/s64-temp-scale.jpg" alt="Thermodynamic temperature scale"><figcaption>Thermodynamic temperature scale.</figcaption></figure>
+  <figure class="fig"><img src="img/ch6/s64-temp-scale.jpg" alt="Thermodynamic temperature scale"><figcaption>Thermodynamic temperature scale.</figcaption></figure>
 
   <h3>12. Carnot heat-engine efficiency</h3>
   <div class="formula"><div>$$\eta_{\text{th,rev}} = 1 - \frac{Q_L}{Q_H} = 1 - \frac{T_L}{T_H}$$</div></div>
@@ -224,6 +226,13 @@
   <div id="problem-list"></div>
 </section>
 
+<!-- ================= HW ================= -->
+<section class="panel" id="hw" role="tabpanel" hidden>
+  <h2>Homework</h2>
+  <p>HW 6 problems with full solutions. Try each one on paper first.</p>
+  <div id="hw-list"></div>
+</section>
+
 <!-- ================= EXAM ================= -->
 <section class="panel" id="exam" role="tabpanel" hidden>
   <h2>Exam</h2>
@@ -235,8 +244,9 @@
 
 <script src="../vendor/katex/katex.min.js"></script>
 <script src="../vendor/katex/auto-render.min.js"></script>
-<script src="chapter-5-data.js"></script>
+<script src="chapter-6-data.js"></script>
 <script src="chapter.js"></script>
+<script src="chapter-6-hw.js"></script>
 <script src="../annotation-engine.js" defer></script>
 </body>
 </html>

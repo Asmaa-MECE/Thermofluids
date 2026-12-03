@@ -2,26 +2,25 @@
    mood  -> picture at memes/<mood>.png and colour in style.css
    link  -> the page you'll build for that chapter                     */
 const chapters = [
-  { id: 1, title: "Basic Concepts and Definitions", mood: "chill",
-    topics: ["System and control volume", "Properties and state", "Extensive vs intensive", "Processes and cycles", "Units", "Specific volume and pressure", "Forms of energy"],
+  { id: 1, title: "Introduction and Basic Concepts", mood: "chill",
+    topics: ["System and control volume", "Properties and state", "Extensive vs intensive", "Processes and cycles", "Units", "Specific volume and pressure"],
     link: "chapters/chapter-1.html" },
-  { id: 2, title: "Properties of Pure Substances", mood: "confused",
-    topics: ["Vapor-liquid-solid equilibrium", "Equation of state (vapor phase)", "Thermodynamic property tables", "Quality"],
+  { id: 2, title: "Energy, Energy Transfer, and General Energy Analysis", mood: "love",
+    topics: ["Forms of energy", "Definition of work", "Moving boundary work", "Heat vs work", "First law for a cycle and for a change of state"],
     link: "chapters/chapter-2.html" },
-  { id: 3, title: "Work and Heat", mood: "love",
-    topics: ["Definition of work", "Moving boundary work", "Quasiequilibrium process", "Heat vs work"],
+  { id: 3, title: "Properties of Pure Substances", mood: "confused",
+    topics: ["Vapor-liquid-solid equilibrium", "Equation of state (vapor phase)", "Thermodynamic property tables", "Quality"],
     link: "chapters/chapter-3.html" },
-  { id: 4, title: "The First Law of Thermodynamics", mood: "panic",
-    topics: ["First law for a cycle and for a change of state", "Internal energy and enthalpy", "Specific heats (cv, cp)", "Ideal gases", "Conservation of mass and control volume", "SSSF process", "Uniform-flow processes", "Joule-Thomson and throttling"],
+  { id: 4, title: "Energy Analysis of Closed Systems", mood: "panic",
+    topics: ["Quasiequilibrium process", "Internal energy and enthalpy", "Specific heats (cv, cp)", "Ideal gases"],
     link: "chapters/chapter-4.html" },
-  { id: 5, title: "The Second Law of Thermodynamics", mood: "rage",
-    topics: ["Statements of the second law", "Reversible and irreversible processes", "Carnot cycle", "Thermodynamic temperature scale"],
+  { id: 5, title: "Mass and Energy Analysis of Control Volumes", mood: "flex",
+    topics: ["Conservation of mass and control volume", "SSSF process", "Uniform-flow processes", "Joule-Thomson and throttling"],
     link: "chapters/chapter-5.html" },
-  { id: 6, title: "Entropy and Applications", mood: "flex",
-    topics: ["Inequality of Clausius", "Entropy of a pure substance", "Entropy change: reversible and irreversible", "Lost work", "Ideal gas and polytropic processes", "Second law for a control volume", "Reversible SSSF work", "Minimizing compressor work", "Efficiency"],
+  { id: 6, title: "The Second Law of Thermodynamics", mood: "rage",
+    topics: ["Statements of the second law", "Reversible and irreversible processes", "Carnot cycle", "Thermodynamic temperature scale"],
     link: "chapters/chapter-6.html" }
 ];
-
 const MOOD_LABEL = {
   love: "Self-love", panic: "Panic mode", rage: "Rage fuel",
   flex: "Flex mode", confused: "Confused but trying", chill: "Stay chill"

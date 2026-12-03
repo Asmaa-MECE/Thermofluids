@@ -1,8 +1,8 @@
-/* ===== Chapter 5 (The Second Law) question banks =====
+/* ===== Chapter 6 (The Second Law) question banks =====
    MCQ:     Q("question", ["A","B","C","D"], indexOfRightOption, "why it is right / why the others fail")
             (optional 5th argument: why = ["why A is wrong", ...] for per-option feedback)
    Problem: { title, statement, given:[eq...], steps:[S(...)...], answer:[eq...], note:"optional" }
-            each equation is plain LaTeX (no $ signs needed); add image: "img/ch5/x.jpg" if needed
+            each equation is plain LaTeX (no $ signs needed); add image: "img/ch6/x.jpg" if needed
    Math: $...$ inline, $$...$$ centred. r`...` lets you type backslashes normally. */
 
 const r = String.raw;
