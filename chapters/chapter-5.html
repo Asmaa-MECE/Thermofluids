@@ -28,6 +28,7 @@
 <nav class="tabs" aria-label="Chapter sections">
   <div class="tabs-inner" role="tablist">
     <button class="tab" role="tab" data-tab="notes">Study notes</button>
+    <button class="tab" role="tab" data-tab="summary">Summary</button>
     <button class="tab" role="tab" data-tab="mcq">MCQs</button>
     <button class="tab" role="tab" data-tab="problems">Problems</button>
     <button class="tab" role="tab" data-tab="hw">HW</button>
@@ -94,7 +95,6 @@
   <p>Use continuity together with the energy equation to relate area, density, velocity and mass flow. For <b>subsonic</b> flow the nozzle area <b>decreases</b> in the flow direction. For <b>supersonic</b> flow it <b>increases</b>.</p>
   <figure class="fig"><img src="img/ch5cv/s11-nozzle.jpg" alt="Nozzle continuity and velocity"><figcaption>Nozzle: $A_1>A_2$, so $V_2>V_1$ (liquids and low-speed gas have $\rho_1\approx\rho_2$).</figcaption></figure>
 
-    <figure class="fig"><img src="img/ch5cv/p11-nozzle-diffuser.jpg" alt="Nozzles and diffusers cause large changes in velocity and kinetic energy."><figcaption>Nozzles and diffusers cause large changes in velocity and kinetic energy.</figcaption></figure>
   <figure class="fig"><img src="img/ch5cv/p15-nozzle-1st-law.jpg" alt="First-law analysis of nozzles and diffusers."><figcaption>First-law analysis of nozzles and diffusers.</figcaption></figure>
   <h3>4.2 Diffusers</h3>
   <p>A diffuser <b>slows</b> a fluid down and so <b>raises its pressure</b>. The loss of kinetic energy appears as a rise in pressure and enthalpy. For subsonic flow the diffuser area <b>increases</b> in the flow direction. For supersonic flow the reverse applies.</p>
@@ -137,8 +137,6 @@
   <figure class="fig"><img src="img/ch5cv/s60-heat-exchanger.jpg" alt="Heat exchanger concept"><figcaption>Heat exchanger: two fluids exchange heat without mixing.</figcaption></figure>
 
     <figure class="fig"><img src="img/ch5cv/p62-hx-cv.jpg" alt="Heat exchanger: the analysis depends on how the system is defined."><figcaption>Heat exchanger: the analysis depends on how the system is defined.</figcaption></figure>
-  <figure class="fig"><img src="img/ch5cv/p63-hx-entire.jpg" alt="System (a): the entire heat exchanger."><figcaption>System (a): the entire heat exchanger.</figcaption></figure>
-  <figure class="fig"><img src="img/ch5cv/p64-hx-single.jpg" alt="System (b): a single stream."><figcaption>System (b): a single stream.</figcaption></figure>
   <h3>4.8 Pipe and duct flow</h3>
   <p>Pipes and ducts carry liquids and gases, and the flow is usually steady, so the steady-flow mass and energy balances apply. For one inlet and one exit, continuity relates mass flow, density, area and average velocity. Choose the energy balance according to whether heat transfer, work, velocity change or elevation change matters.</p>
 
@@ -166,7 +164,6 @@
     <figure class="fig"><img src="img/ch5cv/p31-compressed-approx.jpg" alt="Compressed liquid approximation: use y_f at the same temperature, not the same pressure."><figcaption>Compressed liquid approximation: use $y_f$ at the same temperature, not the same pressure.</figcaption></figure>
   <h3>6. Energy analysis of unsteady-flow processes</h3>
   <p>Unlike steady flow, an unsteady-flow process starts and ends over a <b>finite time</b>. The mass and properties inside the CV can change with time, so we work with the total change over a time interval $\Delta t$ instead of rates. Examples: charging a rigid vessel from a supply line, discharging a pressurized vessel, inflating a tire or balloon, and cooking in a pressure cooker.</p>
-  <figure class="fig"><img src="img/ch5cv/s73-unsteady.jpg" alt="Unsteady-flow processes"><figcaption>Unsteady flow works with changes over a time interval.</figcaption></figure>
 
     <figure class="fig"><img src="img/ch5cv/p75-unsteady-examples.jpg" alt="Familiar unsteady-flow processes."><figcaption>Familiar unsteady-flow processes.</figcaption></figure>
   <h3>Uniform State–Uniform Flow (USUF) model</h3>
@@ -201,7 +198,6 @@
   <div class="formula"><div>$$m_{out}=m_1\qquad h_{out}=u_1$$</div></div>
   <p>Because exit enthalpy includes flow work, energy is needed to push fluid out. That energy comes from the air left in the vessel, which therefore loses energy as discharge proceeds.</p>
     <figure class="fig"><img src="img/ch5cv/p78-discharging-can.jpg" alt="Discharging a pressurized can."><figcaption>Discharging a pressurized can.</figcaption></figure>
-  <figure class="fig"><img src="img/ch5cv/p86-discharging.jpg" alt="Discharging problems: mass and energy balance."><figcaption>Discharging problems: mass and energy balance.</figcaption></figure>
   <h3>Changing exit conditions: average exit enthalpy</h3>
   <p>Air escaping from a can gets colder with time, so the exit properties are not constant. For an overall balance the lecture uses a representative average exit enthalpy.</p>
   <div class="formula"><div>$$h_{avg,e}=\frac{h_{e,1}+h_{e,2}}{2}$$</div></div>
@@ -258,6 +254,89 @@
   </table></div>
 
   <div class="note"><b>Study strategy:</b> start from the general steady-flow energy equation, then cross out heat, work, $\Delta ke$ and $\Delta pe$ only when the device allows it. Look up $h$ with the right table for the region (sat. mixture, superheated, compressed liquid), and for unsteady problems always write both the mass balance and the energy balance first.</div>
+</section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="panel" id="summary" role="tabpanel" hidden>
+  <h2>Summary: steady-flow devices</h2>
+  <p>A revision summary of each device, its main function, how it affects fluid properties, and the equations used in exams.</p>
+  <h3>1. Nozzle</h3>
+  <p><b>Main function:</b> Increases fluid velocity by converting enthalpy into kinetic energy.</p>
+  <ul><li><b>Velocity:</b> increases</li><li><b>Pressure:</b> decreases</li><li><b>Enthalpy:</b> decreases</li><li><b>Work:</b> zero</li><li><b>Heat transfer:</b> negligible</li></ul>
+  <div class="formula"><div>$$h_1+\frac{V_1^2}{2}=h_2+\frac{V_2^2}{2}$$</div></div>
+  <p>Subsonic flow: area decreases. Supersonic flow: area increases.</p>
+  <h3>2. Diffuser</h3>
+  <p><b>Main function:</b> Decreases fluid velocity and increases pressure.</p>
+  <ul><li><b>Velocity:</b> decreases</li><li><b>Pressure:</b> increases</li><li><b>Enthalpy:</b> increases</li><li><b>Work:</b> zero</li><li><b>Heat transfer:</b> negligible</li></ul>
+  <div class="formula"><div>$$h_1+\frac{V_1^2}{2}=h_2+\frac{V_2^2}{2}$$</div></div>
+  <p>Subsonic flow: area increases. Supersonic flow: area decreases.</p>
+  <h3>3. Turbine</h3>
+  <p><b>Main function:</b> Produces mechanical work from fluid energy.</p>
+  <ul><li><b>Pressure:</b> decreases</li><li><b>Temperature:</b> decreases</li><li><b>Enthalpy:</b> decreases</li><li><b>Work:</b> output</li><li><b>Heat transfer:</b> usually negligible (insulated)</li></ul>
+  <div class="formula"><div>$$w_{out}\approx h_1-h_2$$</div></div>
+  <p><b>Remember:</b> turbine = work output.</p>
+  <h3>4. Compressor</h3>
+  <p><b>Main function:</b> Increases fluid pressure by consuming mechanical work.</p>
+  <ul><li><b>Pressure:</b> increases</li><li><b>Temperature:</b> usually increases</li><li><b>Enthalpy:</b> increases</li><li><b>Work:</b> input</li><li><b>Heat transfer:</b> often negligible, but some compressors use cooling</li></ul>
+  <div class="formula"><div>$$w_{in}\approx h_2-h_1$$</div></div>
+  <p><b>Remember:</b> compressor = work input.</p>
+  <h3>5. Throttling valve</h3>
+  <p><b>Main function:</b> Reduces fluid pressure through a restriction.</p>
+  <ul><li><b>Pressure:</b> decreases significantly</li><li><b>Temperature:</b> often decreases</li><li><b>Enthalpy:</b> constant</li><li><b>Work:</b> zero</li><li><b>Heat transfer:</b> negligible</li></ul>
+  <div class="formula"><div>$$h_1=h_2$$</div></div>
+  <p><b>Remember:</b> throttling is an isenthalpic process. Examples: adjustable valve, porous plug, capillary tube.</p>
+  <h3>6. Mixing chamber</h3>
+  <p><b>Main function:</b> Mixes two or more fluid streams into one stream.</p>
+  <ul><li><b>Inlets:</b> multiple</li><li><b>Outlet:</b> usually one</li><li><b>Pressure:</b> depends on the process</li><li><b>Enthalpy:</b> depends on inlet streams and mass flow rates</li><li><b>Work:</b> usually zero</li><li><b>Heat transfer:</b> usually negligible</li></ul>
+  <div class="formula"><div>$$\Sigma\,\dot m_{in}=\Sigma\,\dot m_{out}$$</div><div>$$\Sigma\,\dot m_{in}h_{in}=\Sigma\,\dot m_{out}h_{out}$$</div></div>
+  <p><b>Remember:</b> always consider all inlet streams.</p>
+  <h3>7. Heat exchanger</h3>
+  <p><b>Main function:</b> Transfers heat between two fluids without mixing them.</p>
+  <ul><li><b>Streams:</b> two, and they do not mix</li><li><b>Energy:</b> one fluid gains energy, the other loses it</li><li><b>Work:</b> usually zero</li><li><b>Heat exchange with surroundings:</b> usually negligible</li></ul>
+  <div class="formula"><div>$$\Sigma\,\dot m_{in}h_{in}=\Sigma\,\dot m_{out}h_{out}$$</div><div>(entire heat exchanger as the control volume)</div><div>$$\dot Q=\dot m(h_{out}-h_{in})$$</div><div>(one stream only)</div></div>
+  <p><b>Remember:</b> the result depends on how you define the control volume.</p>
+  <h3>8. Pipes and ducts</h3>
+  <p><b>Main function:</b> Transport liquids and gases from one location to another.</p>
+  <ul><li><b>Ports:</b> usually one inlet and one outlet</li><li><b>Pressure:</b> may increase or decrease</li><li><b>Temperature:</b> may increase or decrease</li><li><b>Heat transfer:</b> can occur</li><li><b>Work:</b> may be present</li><li><b>Velocity:</b> depends on area and density</li></ul>
+  <div class="formula"><div>$$\dot m=\rho AV$$</div><div>Incompressible flow:</div><div>$$A_1V_1=A_2V_2$$</div></div>
+
+  <h3>9. Complete comparison table</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Device</th><th>Velocity</th><th>Pressure</th><th>Enthalpy</th><th>Work</th></tr>
+    <tr><td>Nozzle</td><td>↑</td><td>↓</td><td>↓</td><td>None</td></tr>
+    <tr><td>Diffuser</td><td>↓</td><td>↑</td><td>↑</td><td>None</td></tr>
+    <tr><td>Turbine</td><td>Depends</td><td>↓</td><td>↓</td><td>Output</td></tr>
+    <tr><td>Compressor</td><td>Depends</td><td>↑</td><td>↑</td><td>Input</td></tr>
+    <tr><td>Throttling valve</td><td>Depends</td><td>↓</td><td>Constant</td><td>None</td></tr>
+    <tr><td>Mixing chamber</td><td>Depends</td><td>Depends</td><td>Depends</td><td>Usually none</td></tr>
+    <tr><td>Heat exchanger</td><td>Depends</td><td>Depends</td><td>Changes per stream</td><td>Usually none</td></tr>
+    <tr><td>Pipes/ducts</td><td>Depends</td><td>Depends</td><td>Depends</td><td>Possible</td></tr>
+  </table></div>
+
+  <h3>10. Most important exam distinctions</h3>
+  <div class="table-wrap"><table>
+    <tr><th>If the question mentions...</th><th>Think about...</th></tr>
+    <tr><td>Increasing velocity</td><td>Nozzle</td></tr>
+    <tr><td>Decreasing velocity and increasing pressure</td><td>Diffuser</td></tr>
+    <tr><td>Producing shaft work</td><td>Turbine</td></tr>
+    <tr><td>Consuming shaft work</td><td>Compressor</td></tr>
+    <tr><td>Large pressure drop with constant enthalpy</td><td>Throttling valve</td></tr>
+    <tr><td>Combining multiple streams</td><td>Mixing chamber</td></tr>
+    <tr><td>Heat transfer without mixing</td><td>Heat exchanger</td></tr>
+    <tr><td>Transporting fluid</td><td>Pipe or duct</td></tr>
+  </table></div>
+
+  <h3>Five key equations to memorize</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Device</th><th>Equation</th></tr>
+    <tr><td>Nozzle / diffuser</td><td>$h_1+\dfrac{V_1^2}{2}=h_2+\dfrac{V_2^2}{2}$</td></tr>
+    <tr><td>Turbine</td><td>$w_{out}=h_1-h_2$</td></tr>
+    <tr><td>Compressor</td><td>$w_{in}=h_2-h_1$</td></tr>
+    <tr><td>Throttling</td><td>$h_1=h_2$</td></tr>
+    <tr><td>Mixing chamber</td><td>$\Sigma\,\dot m_{in}h_{in}=\Sigma\,\dot m_{out}h_{out}$</td></tr>
+  </table></div>
+
+  <div class="note"><b>Important exam note:</b> these simplified equations assume the conditions stated in the lecture, such as negligible heat transfer, kinetic energy, potential energy, or work where appropriate. Always start with the general energy equation and justify which terms you neglect.</div>
 </section>
 
 <!-- ================= MCQ ================= -->
