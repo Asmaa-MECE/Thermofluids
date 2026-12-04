@@ -72,11 +72,7 @@
 
   const styleEl = document.createElement('style');
   styleEl.textContent = `
-    html.annotation-writing.annotation-stylus .annotation-layer.is-active { pointer-events: none !important; }
-    html.annotation-writing.annotation-stylus .annotation-layer { touch-action: pan-x pan-y pinch-zoom !important; }
-    html.annotation-writing.annotation-stylus body > *:not(.annotation-toolbar):not(.annotation-toast) {
-      touch-action: pan-x pan-y pinch-zoom !important; cursor: auto; }
-    html.annotation-writing.annotation-stylus { overscroll-behavior: auto; }`;
+    html.annotation-writing.annotation-stylus .annotation-layer.is-active { pointer-events: none !important; }`;
   document.head.append(styleEl);
 
   const toast = (message) => {
@@ -548,8 +544,73 @@
     const pen = Array.from(event.changedTouches || []).some((t) => t.touchType === 'stylus');
     if (pen && event.cancelable) event.preventDefault();
   }, { capture: true, passive: false }));
-  /* In stylus mode the pen must not "click" buttons or tabs it writes over */
+  /* ---------- stylus mode: the finger scrolls by hand, the pen only writes ----------
+     Native touch scrolling is off in writing mode (touch-action: none), so the pen can never scroll.
+     Finger drags are turned into scrolling here (page, or a table / tab bar that scrolls sideways). */
+  const fingerOn = () => state.mode === 'writing' && state.inputMode === 'stylus';
+  const finger = { id: null, sx: 0, sy: 0, x: 0, y: 0, t: 0, vx: 0, vy: 0, moved: false, hEl: null, vEl: null, raf: 0, block: 0 };
+  const canScroll = (node, axis) => {
+    const cs = getComputedStyle(node);
+    const ov = axis === 'x' ? cs.overflowX : cs.overflowY;
+    return /(auto|scroll)/.test(ov) && (axis === 'x' ? node.scrollWidth > node.clientWidth + 1 : node.scrollHeight > node.clientHeight + 1);
+  };
+  const scrollerFor = (start, axis) => {
+    for (let n = start instanceof Element ? start : null; n && n !== document.body && n !== root; n = n.parentElement) {
+      if (canScroll(n, axis)) return n;
+    }
+    return axis === 'y' ? window : null;
+  };
+  const moveBy = (dx, dy) => {
+    if (dx && finger.hEl) finger.hEl.scrollLeft += dx;
+    if (dy) (finger.vEl === window ? window.scrollBy(0, dy) : finger.vEl.scrollTop += dy);
+  };
+  const stopMomentum = () => { cancelAnimationFrame(finger.raf); finger.raf = 0; };
+  document.addEventListener('pointerdown', (event) => {
+    if (!fingerOn() || event.pointerType !== 'touch' || isToolbarEvent(event) || finger.id !== null) return;
+    stopMomentum();
+    Object.assign(finger, { id: event.pointerId, sx: event.clientX, sy: event.clientY, x: event.clientX, y: event.clientY,
+      t: performance.now(), vx: 0, vy: 0, moved: false,
+      hEl: scrollerFor(event.target, 'x'), vEl: scrollerFor(event.target, 'y') });
+  }, true);
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerId !== finger.id || !fingerOn()) return;
+    if (!finger.moved && Math.hypot(event.clientX - finger.sx, event.clientY - finger.sy) < 8) return;
+    finger.moved = true;
+    const now = performance.now();
+    const dx = finger.x - event.clientX, dy = finger.y - event.clientY;
+    const dt = Math.max(now - finger.t, 1);
+    finger.vx = 0.8 * finger.vx + 0.2 * (dx / dt);
+    finger.vy = 0.8 * finger.vy + 0.2 * (dy / dt);
+    finger.x = event.clientX; finger.y = event.clientY; finger.t = now;
+    moveBy(dx, dy);
+    event.preventDefault();
+  }, { capture: true, passive: false });
+  const endFinger = (event) => {
+    if (event.pointerId !== finger.id) return;
+    finger.id = null;
+    if (!finger.moved) return;
+    finger.block = performance.now() + 350;            // a drag must not count as a tap on whatever is underneath
+    let last = performance.now();
+    let { vx, vy } = finger;
+    if (performance.now() - finger.t > 80) return;     // finger rested before lifting: no fling
+    const step = (now) => {
+      const dt = now - last; last = now;
+      vx *= Math.pow(0.995, dt); vy *= Math.pow(0.995, dt);
+      moveBy(vx * dt, vy * dt);
+      if (Math.abs(vx) > 0.02 || Math.abs(vy) > 0.02) finger.raf = requestAnimationFrame(step);
+    };
+    finger.raf = requestAnimationFrame(step);
+  };
+  document.addEventListener('pointerup', endFinger, true);
+  document.addEventListener('pointercancel', endFinger, true);
+
+  /* In stylus mode the pen must not "click" buttons or tabs it writes over, and a finger drag is not a tap */
   document.addEventListener('click', (event) => {
+    if (fingerOn() && performance.now() < finger.block && !isToolbarEvent(event)) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
     if (state.mode === 'writing' && state.inputMode === 'stylus' && event.pointerType === 'pen' && !isToolbarEvent(event)) {
       event.preventDefault();
       event.stopPropagation();
