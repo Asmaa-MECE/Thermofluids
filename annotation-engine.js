@@ -547,7 +547,7 @@
   ['touchstart', 'touchmove'].forEach((type) => document.addEventListener(type, (event) => {
     if (state.mode !== 'writing' || isToolbarEvent(event)) return;
     const pen = Array.from(event.changedTouches || []).some((t) => t.touchType === 'stylus');
-    if (pen && event.cancelable) event.preventDefault();
+    if ((pen || penActive()) && event.cancelable) event.preventDefault();
   }, { capture: true, passive: false }));
   /* Safety net: if a browser still starts scrolling while the pen is down, put the page back */
   window.addEventListener('scroll', () => {
@@ -577,8 +577,22 @@
     if (dy) (finger.vEl === window ? window.scrollBy(0, dy) : finger.vEl.scrollTop += dy);
   };
   const stopMomentum = () => { cancelAnimationFrame(finger.raf); finger.raf = 0; };
+  /* Palm rejection: while the pen is writing (or has just written / is hovering), every touch is ignored */
+  let lastPen = 0;
+  const penActive = () => Boolean(state.current) || state.erasing !== null || performance.now() - lastPen < 900;
+  const cancelFinger = () => {
+    stopMomentum();
+    if (finger.id !== null) { finger.id = null; finger.block = performance.now() + 350; }
+  };
+  ['pointerdown', 'pointermove', 'pointerup', 'pointerover', 'pointerenter'].forEach((type) =>
+    document.addEventListener(type, (event) => {
+      if (event.pointerType !== 'pen') return;
+      lastPen = performance.now();
+      if (finger.id !== null) cancelFinger();                  // pen arrived: whatever the hand was doing is a palm
+    }, true));
   document.addEventListener('pointerdown', (event) => {
     if (!fingerOn() || event.pointerType !== 'touch' || isToolbarEvent(event) || finger.id !== null) return;
+    if (penActive() || event.width > 60 || event.height > 60) return;
     stopMomentum();
     Object.assign(finger, { id: event.pointerId, sx: event.clientX, sy: event.clientY, x: event.clientX, y: event.clientY,
       t: performance.now(), vx: 0, vy: 0, moved: false,
@@ -586,6 +600,7 @@
   }, true);
   document.addEventListener('pointermove', (event) => {
     if (event.pointerId !== finger.id || !fingerOn()) return;
+    if (penActive()) { cancelFinger(); return; }
     if (!finger.moved && Math.hypot(event.clientX - finger.sx, event.clientY - finger.sy) < 8) return;
     finger.moved = true;
     const now = performance.now();
