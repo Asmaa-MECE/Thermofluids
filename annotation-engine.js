@@ -534,11 +534,10 @@
       points,
       volatile: Boolean(anchor && anchor.panel === VOLATILE_PANEL),
       node: current.node,
-      abs: null
+      abs: current.points
     });
     state.undone = [];
     state.current = null;
-    layout();
     persist();
   };
   document.addEventListener('pointerup', finish, { capture: true, passive: false });
@@ -579,7 +578,7 @@
   const stopMomentum = () => { cancelAnimationFrame(finger.raf); finger.raf = 0; };
   /* Palm rejection: while the pen is writing (or has just written / is hovering), every touch is ignored */
   let lastPen = 0;
-  const penActive = () => Boolean(state.current) || state.erasing !== null || performance.now() - lastPen < 250;
+  const penActive = () => Boolean(state.current) || state.erasing !== null || performance.now() - lastPen < 60;
   const cancelFinger = () => {
     stopMomentum();
     if (finger.id !== null) { finger.id = null; finger.block = performance.now() + 350; }
@@ -712,29 +711,34 @@
   const serializable = () => state.strokes
     .filter((stroke) => !stroke.volatile)
     .map(({ node, abs, ...stroke }) => stroke);
+  function saveNow() {
+    clearTimeout(state.saveTimer);
+    state.saveTimer = 0;
+    const data = {
+      pageId,
+      version: 4,
+      updatedAt: new Date().toISOString(),
+      strokes: serializable()
+    };
+    try {
+      if (state.db) {
+        const transaction = state.db.transaction(STORE, 'readwrite');
+        transaction.objectStore(STORE).put(data, storageKey);
+        transaction.onerror = () => toast('Could not save annotations locally');
+      } else {
+        localStorage.setItem(`${DB_NAME}:${storageKey}`, JSON.stringify(data));
+      }
+    } catch (_) {
+      console.warn('Annotation save failed');
+      toast('Could not save annotations locally');
+    }
+  }
   function persist() {
     clearTimeout(state.saveTimer);
-    state.saveTimer = setTimeout(() => {
-      const data = {
-        pageId,
-        version: 4,
-        updatedAt: new Date().toISOString(),
-        strokes: serializable()
-      };
-      try {
-        if (state.db) {
-          const transaction = state.db.transaction(STORE, 'readwrite');
-          transaction.objectStore(STORE).put(data, storageKey);
-          transaction.onerror = () => toast('Could not save annotations locally');
-        } else {
-          localStorage.setItem(`${DB_NAME}:${storageKey}`, JSON.stringify(data));
-        }
-      } catch (_) {
-        console.warn('Annotation save failed');
-        toast('Could not save annotations locally');
-      }
-    }, 80);
+    state.saveTimer = setTimeout(saveNow, 1200);
   }
+  document.addEventListener('visibilitychange', () => { if (document.hidden && state.saveTimer) saveNow(); });
+  window.addEventListener('pagehide', () => { if (state.saveTimer) saveNow(); });
   const valid = (stroke) => stroke && Array.isArray(stroke.points) && stroke.points.length &&
     (stroke.anchor === null || (stroke.anchor && typeof stroke.anchor.panel === 'string' && Array.isArray(stroke.anchor.path)));
   async function restore() {
