@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5f2">
+  <title>Test yourself | Thermofluids</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-mood="panic">
+
+<header class="ch-header">
+  <a class="back" href="../index.html">← All chapters</a>
+  <div class="ch-title"><div><h1 id="test-title">Test yourself</h1></div></div>
+</header>
+
+<main>
+<section class="panel" id="notes">
+  <p id="test-info">Loading the question banks...</p>
+  <button class="btn" id="new-test" type="button" disabled>Generate a new test</button>
+  <div id="test-out"></div>
+</section>
+</main>
+
+<!-- chapter.js expects these on every page; they stay hidden here -->
+<div hidden>
+  <div id="mcq-list"></div><div id="problem-list"></div>
+  <p id="exam-info"></p><button id="exam-btn" type="button"></button><div id="exam-out"></div>
+</div>
+
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/auto-render.min.js"></script>
+<script src="chapter.js"></script>
+<script src="test.js"></script>
+
+</body>
+</html>

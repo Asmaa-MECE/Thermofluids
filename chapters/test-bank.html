@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Question bank loader</title></head>
+<body>
+<!-- Loaded in a hidden frame by test.js, one per chapter. Each data file declares
+     the same names (r, Q, S), so each chapter needs its own page. -->
+<div id="hw-list"></div>
+<script>
+(function () {
+  /* add a chapter here: number -> [data file, homework file] */
+  const FILES = {
+    4: ["chapter-4-data.js", "chapter-4-hw.js"],
+    5: ["chapter-5-cv-data.js", "chapter-5-hw.js"],
+    6: ["chapter-6-data.js", "chapter-6-hw.js"]
+  };
+  const ch = new URLSearchParams(location.search).get("ch");
+  const hw = [], failed = [];
+
+  /* stand-ins: the homework files call these, so we collect the problems instead of drawing them */
+  window.problemCard = p => {
+    const card = document.createElement("div");
+    card.innerHTML = "<h4></h4>";
+    hw.push({ p, card });
+    return card;
+  };
+  window.typeset = () => {};
+  window.showTab = () => {};
+
+  const load = src => new Promise(done => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = done;
+    s.onerror = () => { failed.push(src); done(); };
+    document.body.appendChild(s);
+  });
+
+  (async () => {
+    for (const src of FILES[ch] || []) await load(src);
+    parent.postMessage({
+      type: "bank", ch: Number(ch), failed,
+      mcqs: window.MCQS || [],
+      problems: window.PROBLEMS || [],
+      hw: hw.map(x => Object.assign({}, x.p, { heading: x.card.querySelector("h4").textContent }))
+    }, "*");
+  })();
+})();
+</script>
+</body>
+</html>

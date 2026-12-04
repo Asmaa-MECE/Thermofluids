@@ -139,7 +139,7 @@ window.MCQS = [
     [r`$C_p=a+bT+cT^2+dT^3$`, r`$C_p=aT+b/T$`, r`$C_p=a+bP+cV$`, r`$C_p=aT^2+bT$`], 1,
     r`The lecture uses a third-degree polynomial.`),
   Q(r`Which statement correctly describes the second method for determining changes in internal energy and enthalpy?`,
-    [r`It uses a reference temperature of 100 K`, r`It uses tabulated values referenced to $T_0=0\,K$`, r`It assumes specific heats are always zero`, r`It requires constant pressure and constant volume simultaneously`], 2,
+    [r`It uses a reference temperature of 100 K`, r`It uses tabulated values referenced to $T_0=0\,K$`, r`It assumes specific heats are always zero`, r`It requires constant pressure and constant volume simultaneously`], 1,
     r`The tables list $u$ and $h$ measured from $T_0=0$ K.`),
   Q(r`In the average-specific-heat method, the specific heat is evaluated at:`,
     [r`The initial temperature only`, r`The final temperature only`, r`The average temperature $(T_1+T_2)/2$`, r`Absolute zero`], 2,
