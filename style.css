@@ -403,3 +403,7 @@ button, .tab, .opt, .btn, .done-btn { touch-action: manipulation; -webkit-tap-hi
 .sol-answer .tx-display { text-align: center; }
 .formula .tx-display { font-size: 1.3em; }
 td .tx-display, th .tx-display { font-size: 1.05em; }
+
+/* smaller pictures */
+.fig { width: fit-content; max-width: min(100%, 420px); }
+.fig img { width: auto; max-width: 100%; height: auto; max-height: 300px; margin: 0 auto; }
