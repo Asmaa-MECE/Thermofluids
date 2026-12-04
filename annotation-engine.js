@@ -1,4 +1,6 @@
-/* English, responsive global annotation engine */
+/* English, responsive global annotation engine (v2)
+   Strokes are anchored to the content block (and the tab) they were drawn on,
+   so they stay in place when you switch tabs or rotate the screen. */
 (() => {
   'use strict';
 
@@ -17,6 +19,16 @@
   const pageId = document.body.dataset.lessonId ||
     location.pathname.replace(/\W+/g, '-').replace(/^-|-$/g, '') ||
     'home';
+  const storageKey = pageId + '::v4';   // new format; old absolute-position drawings are not reused
+
+  /* A "panel" is one tab's content. Strokes belong to exactly one panel. */
+  const PANEL_SEL = '.panel[id], .lesson-section[id]';
+  /* Only these block elements can be anchors (inline spans change when math is typeset) */
+  const BLOCK_TAGS = new Set(['P', 'LI', 'H2', 'H3', 'H4', 'FIGURE', 'FIGCAPTION', 'TD', 'TH', 'TABLE',
+    'UL', 'OL', 'DIV', 'SECTION', 'BUTTON', 'DETAILS', 'SUMMARY', 'ARTICLE']);
+  /* Elements that are rebuilt dynamically: never anchor into them */
+  const UNSTABLE = '.katex, .tx, .meme-pop, .fb, .annotation-toolbar, .annotation-toast';
+  const VOLATILE_PANEL = 'exam';        // the exam is regenerated randomly, so its notes are not saved
 
   const state = {
     mode: 'reading',
@@ -30,8 +42,7 @@
     current: null,
     erasing: null,
     db: null,
-    saveTimer: 0,
-    resizeTimer: 0
+    saveTimer: 0
   };
 
   const root = document.documentElement;
@@ -54,7 +65,19 @@
     'aria-hidden': 'true',
     viewBox: `0 0 ${Math.max(root.clientWidth, 1)} ${Math.max(root.scrollHeight, 1)}`
   });
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.style.maxWidth = 'none';
+  svg.style.maxHeight = 'none';
   root.append(svg);
+
+  const styleEl = document.createElement('style');
+  styleEl.textContent = `
+    html.annotation-writing.annotation-stylus .annotation-layer.is-active { pointer-events: none !important; }
+    html.annotation-writing.annotation-stylus .annotation-layer { touch-action: pan-x pan-y pinch-zoom !important; }
+    html.annotation-writing.annotation-stylus body > *:not(.annotation-toolbar):not(.annotation-toast) {
+      touch-action: pan-x pan-y pinch-zoom !important; cursor: auto; }
+    html.annotation-writing.annotation-stylus { overscroll-behavior: auto; }`;
+  document.head.append(styleEl);
 
   const toast = (message) => {
     let node = document.querySelector('.annotation-toast');
@@ -193,20 +216,14 @@
       swatch.setAttribute('aria-pressed', String(swatch.dataset.color === state.color));
     });
     toolbar.classList.toggle('is-writing', state.mode === 'writing');
+    root.classList.toggle('annotation-stylus', state.mode === 'writing' && state.inputMode === 'stylus');
     updateStatus();
   }
 
+  /* ---------- geometry helpers ---------- */
   function docPoint(event) {
-    const matrix = svg.getScreenCTM();
-    if (!matrix) {
-      const rect = svg.getBoundingClientRect();
-      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
-    }
-    const point = svg.createSVGPoint();
-    point.x = event.clientX;
-    point.y = event.clientY;
-    const localPoint = point.matrixTransform(matrix.inverse());
-    return { x: localPoint.x, y: localPoint.y };
+    // document coordinates = client coordinates + scroll offset
+    return { x: event.clientX + window.scrollX, y: event.clientY + window.scrollY };
   }
   function pressure(event) {
     return Number.isFinite(event.pressure) && event.pressure > 0
@@ -214,7 +231,7 @@
       : 0.75;
   }
   function pathD(points) {
-    if (!points.length) return '';
+    if (!points || !points.length) return '';
     if (points.length === 1) return `M ${points[0].x} ${points[0].y} l .1 .1`;
     if (points.length === 2) return `M ${points[0].x} ${points[0].y} L ${points[1].x} ${points[1].y}`;
     let d = `M ${points[0].x} ${points[0].y}`;
@@ -227,9 +244,196 @@
     const last = points.at(-1);
     return d + ` Q ${previous.x} ${previous.y} ${last.x} ${last.y}`;
   }
-  function addPath(stroke) {
+
+  /* ---------- anchoring ----------
+     A stroke stores points as fractions of an anchor element's box:
+       anchor = { panel: "<panel id>", path: [child indexes from the panel] }
+     If the stroke was drawn outside any panel, anchor = null and the points are
+     { x: fraction of page width, y: pixels from the top of the page }. */
+  const eligible = (node) => BLOCK_TAGS.has(node.tagName) && !node.closest(UNSTABLE);
+
+  function docBox(node) {
+    const r = node.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return null;      // hidden (display:none) or empty
+    return { left: r.left + window.scrollX, top: r.top + window.scrollY, w: r.width, h: r.height };
+  }
+
+  /* ----- text anchoring: pin a stroke to the word under the pen so it follows reflow ----- */
+  const TEXT_BLOCK = 'p, li, td, th, h2, h3, h4, figcaption, .note, .stmt, .sol-text, .explain, .opt';
+  function stableTexts(block) {
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement && !n.parentElement.closest(UNSTABLE))
+        ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+    });
+    const list = [];
+    while (walker.nextNode()) list.push(walker.currentNode);
+    return list;
+  }
+  function textOffsetOf(block, node, offset) {
+    let total = 0;
+    for (const t of stableTexts(block)) {
+      if (t === node) return total + Math.min(offset, t.nodeValue.length);
+      total += t.nodeValue.length;
+    }
+    return null;
+  }
+  function snapOffset(block, off) {            // move to the nearest visible (non-space) character
+    const str = stableTexts(block).map((t) => t.nodeValue).join('');
+    if (!str.trim()) return null;
+    const i = Math.max(0, Math.min(off, str.length - 1));
+    for (let d = 0; d < str.length; d++) {
+      if (i + d < str.length && /\S/.test(str[i + d])) return i + d;
+      if (i - d >= 0 && /\S/.test(str[i - d])) return i - d;
+    }
+    return null;
+  }
+  function charRect(block, off) {
+    let total = 0;
+    for (const t of stableTexts(block)) {
+      const len = t.nodeValue.length;
+      if (off < total + len) {
+        const i = off - total;
+        const range = document.createRange();
+        range.setStart(t, i);
+        range.setEnd(t, Math.min(i + 1, len));
+        const rects = range.getClientRects();
+        const r = rects[0] || range.getBoundingClientRect();
+        if (!r || (!r.width && !r.height)) return null;
+        return { left: r.left + window.scrollX, top: r.top + window.scrollY, w: 1, h: 1,
+          cx: r.left + window.scrollX + r.width / 2, cy: r.top + window.scrollY + r.height / 2 };
+      }
+      total += len;
+    }
+    return null;
+  }
+  function caretAt(clientX, clientY) {          // text position under the pen (the svg layer must not block the hit test)
+    let node = null, offset = 0;
+    svg.style.setProperty('pointer-events', 'none', 'important');
+    try {
+      if (document.caretPositionFromPoint) {
+        const pos = document.caretPositionFromPoint(clientX, clientY);
+        if (pos) { node = pos.offsetNode; offset = pos.offset; }
+      } else if (document.caretRangeFromPoint) {
+        const range = document.caretRangeFromPoint(clientX, clientY);
+        if (range) { node = range.startContainer; offset = range.startOffset; }
+      }
+    } catch (_) {}
+    svg.style.removeProperty('pointer-events');
+    return node && node.nodeType === 3 ? { node, offset } : null;
+  }
+
+  function anchorize(startEl, pts, caret) {
+    const pageW = Math.max(root.clientWidth, 1);
+    /* Writing in a margin or above the content still belongs to the tab that is open */
+    const visiblePanel = () => Array.from(document.querySelectorAll(PANEL_SEL)).find((n) => docBox(n)) || null;
+    const panel = (startEl && startEl.closest ? startEl.closest(PANEL_SEL) : null) || visiblePanel();
+    if (!panel) {
+      return { anchor: null, points: pts.map((p) => ({ x: p.x / pageW, y: p.y, pressure: p.pressure })) };
+    }
+    const xs = pts.map((p) => p.x - window.scrollX);
+    const ys = pts.map((p) => p.y - window.scrollY);
+    const bb = { l: Math.min(...xs), r: Math.max(...xs), t: Math.min(...ys), b: Math.max(...ys) };
+    const pad = 12;
+    let node = startEl && panel.contains(startEl) ? startEl : panel;
+    while (node && node !== panel) {
+      if (eligible(node)) {
+        const r = node.getBoundingClientRect();
+        if (r.width >= 1 && r.height >= 1 &&
+          bb.l >= r.left - pad && bb.r <= r.right + pad && bb.t >= r.top - pad && bb.b <= r.bottom + pad) break;
+      }
+      node = node.parentElement;
+    }
+    if (!node) node = panel;
+    if (!docBox(node)) node = panel;
+    const path = [];
+    for (let n = node; n !== panel; n = n.parentElement) {
+      path.unshift(Array.prototype.indexOf.call(n.parentElement.children, n));
+    }
+
+    /* Over text: pin to the character under the pen (px offsets, so it follows line wrapping) */
+    if (node !== panel && caret && node.matches(TEXT_BLOCK) && node.contains(caret.node)) {
+      let off = textOffsetOf(node, caret.node, caret.offset);
+      if (off !== null) off = snapOffset(node, off);
+      if (off !== null) {
+        const ref = charRect(node, off);
+        if (ref && Math.hypot(pts[0].x - ref.cx, pts[0].y - ref.cy) < 90) {
+          return {
+            anchor: { panel: panel.id, path, text: off },
+            points: pts.map((p) => ({ x: p.x - ref.left, y: p.y - ref.top, pressure: p.pressure }))
+          };
+        }
+      }
+    }
+
+    /* Otherwise: fractions of the block's box */
+    const box = docBox(node);
+    const fy = node.tagName === 'FIGURE';            // pictures keep their aspect ratio: scale y with height
+    const hh = fy ? box.h : 1;
+    const a = { panel: panel.id, path };
+    if (fy) a.fy = true;
+    return {
+      anchor: a,
+      points: pts.map((p) => ({
+        x: (p.x - box.left) / box.w,
+        y: (p.y - box.top) / hh,
+        pressure: p.pressure
+      }))
+    };
+  }
+
+  function resolveBox(anchor, cache) {
+    if (!anchor) return { left: 0, top: 0, w: Math.max(root.clientWidth, 1), h: 1 };
+    const key = anchor.panel + '|' + anchor.path.join('.') + '|' + (anchor.text == null ? '' : anchor.text) + '|' + (anchor.fy ? 'f' : '');
+    if (cache.has(key)) return cache.get(key);
+    let box = null;
+    let node = document.getElementById(anchor.panel);
+    for (const index of anchor.path) {
+      node = node ? node.children[index] : null;
+      if (!node) break;
+    }
+    if (node) {
+      if (anchor.text != null) {
+        const ref = docBox(node) ? charRect(node, anchor.text) : null;
+        box = ref ? { left: ref.left, top: ref.top, w: 1, h: 1 } : null;
+      } else {
+        const b = docBox(node);
+        box = b ? { left: b.left, top: b.top, w: b.w, h: anchor.fy ? b.h : 1 } : null;
+      }
+    }
+    cache.set(key, box);
+    return box;
+  }
+
+  function updateViewBox() {
+    svg.style.height = '0px';
+    const widthValue = Math.max(root.clientWidth, window.innerWidth);
+    const heightValue = Math.max(root.scrollHeight, document.body.scrollHeight, window.innerHeight);
+    svg.setAttribute('viewBox', `0 0 ${widthValue} ${heightValue}`);
+    svg.style.width = `${widthValue}px`;
+    svg.style.height = `${heightValue}px`;
+  }
+
+  /* Re-place every saved stroke from its anchor's current position */
+  function layout() {
+    updateViewBox();
+    const cache = new Map();
+    state.strokes.forEach((stroke) => {
+      if (!stroke.node) return;
+      const box = resolveBox(stroke.anchor, cache);
+      if (!box) {                                   // tab hidden or block missing: hide it
+        stroke.abs = null;
+        stroke.node.style.display = 'none';
+        return;
+      }
+      stroke.abs = stroke.points.map((p) => ({ x: box.left + p.x * box.w, y: box.top + p.y * box.h }));
+      stroke.node.setAttribute('d', pathD(stroke.abs));
+      stroke.node.style.display = '';
+    });
+  }
+
+  function addPath(stroke, d) {
     const path = sv('path', {
-      d: pathD(stroke.points),
+      d: d || '',
       fill: 'none',
       'stroke-linecap': 'round',
       'stroke-linejoin': 'round',
@@ -244,23 +448,20 @@
   }
   function render() {
     svg.querySelectorAll('path[data-stroke-id]').forEach((node) => node.remove());
-    state.strokes.forEach(addPath);
-    updateViewBox();
-  }
-  function updateViewBox() {
-    svg.style.height = '0px';
-    const widthValue = Math.max(root.clientWidth, window.innerWidth);
-    const heightValue = Math.max(root.scrollHeight, document.body.scrollHeight, window.innerHeight);
-    svg.setAttribute('viewBox', `0 0 ${widthValue} ${heightValue}`);
-    svg.style.width = `${widthValue}px`;
-    svg.style.height = `${heightValue}px`;
+    state.strokes.forEach((stroke) => addPath(stroke, ''));
+    layout();
   }
 
+  /* ---------- drawing ---------- */
   const inputAllowed = (event) => state.inputMode === 'all' || event.pointerType === 'pen';
   const isToolbarEvent = (event) =>
     event.target instanceof Element && Boolean(event.target.closest('.annotation-toolbar'));
   const newId = () =>
     crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+  const elementUnder = (event) =>
+    document.elementsFromPoint(event.clientX, event.clientY)
+      .find((n) => n !== root && n !== svg && !svg.contains(n) && !toolbar.contains(n)) || null;
 
   const startStroke = (event) => {
     if (state.mode !== 'writing' || !inputAllowed(event) || isToolbarEvent(event)) return;
@@ -284,10 +485,11 @@
       color: state.color,
       width: state.tool === 'highlighter' ? Math.max(state.width * 4, 12) : state.width,
       opacity: state.tool === 'highlighter' ? 0.28 : state.opacity,
-      points: [{ ...point, pressure: pressure(event) }],
-      sectionId: event.target.closest?.('[id]')?.id || null
+      points: [{ ...point, pressure: pressure(event) }],   // document coordinates while drawing
+      startEl: elementUnder(event),
+      caret: caretAt(event.clientX, event.clientY)
     };
-    addPath(state.current);
+    addPath(state.current, pathD(state.current.points));
   };
   document.addEventListener('pointerdown', startStroke, { capture: true, passive: false });
   document.addEventListener('pointermove', (event) => {
@@ -320,17 +522,39 @@
       state.current = null;
       return;
     }
-    const { node, ...saved } = current;
-    state.strokes.push(saved);
+    const { anchor, points } = anchorize(current.startEl, current.points, current.caret);
+    state.strokes.push({
+      id: current.id,
+      tool: current.tool,
+      color: current.color,
+      width: current.width,
+      opacity: current.opacity,
+      anchor,
+      points,
+      volatile: Boolean(anchor && anchor.panel === VOLATILE_PANEL),
+      node: current.node,
+      abs: null
+    });
     state.undone = [];
     state.current = null;
-    node.setAttribute('d', pathD(saved.points));
-    saved.node = undefined;
-    state.strokes[state.strokes.length - 1].node = node;
+    layout();
     persist();
   };
   document.addEventListener('pointerup', finish, { capture: true, passive: false });
   document.addEventListener('pointercancel', finish, { capture: true, passive: false });
+  /* Stylus touches never scroll the page (the pen writes); finger touches are left alone so they can scroll */
+  ['touchstart', 'touchmove'].forEach((type) => document.addEventListener(type, (event) => {
+    if (state.mode !== 'writing' || isToolbarEvent(event)) return;
+    const pen = Array.from(event.changedTouches || []).some((t) => t.touchType === 'stylus');
+    if (pen && event.cancelable) event.preventDefault();
+  }, { capture: true, passive: false }));
+  /* In stylus mode the pen must not "click" buttons or tabs it writes over */
+  document.addEventListener('click', (event) => {
+    if (state.mode === 'writing' && state.inputMode === 'stylus' && event.pointerType === 'pen' && !isToolbarEvent(event)) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
   document.addEventListener('contextmenu', (event) => {
     if (state.mode === 'writing' && !isToolbarEvent(event)) event.preventDefault();
   }, { capture: true });
@@ -342,7 +566,8 @@
     let best = null;
     let distance = 22;
     for (const stroke of state.strokes) {
-      for (const strokePoint of stroke.points) {
+      if (!stroke.abs) continue;                      // hidden (other tab): cannot be erased from here
+      for (const strokePoint of stroke.abs) {
         const currentDistance = Math.hypot(strokePoint.x - point.x, strokePoint.y - point.y);
         if (currentDistance < distance) {
           best = stroke;
@@ -374,6 +599,7 @@
     }
   }
 
+  /* ---------- saving ---------- */
   function openDB() {
     return new Promise((resolve, reject) => {
       if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
@@ -389,26 +615,30 @@
   function readSaved() {
     return new Promise((resolve) => {
       if (!state.db) return resolve(null);
-      const request = state.db.transaction(STORE, 'readonly').objectStore(STORE).get(pageId);
+      const request = state.db.transaction(STORE, 'readonly').objectStore(STORE).get(storageKey);
       request.onsuccess = () => resolve(request.result || null);
       request.onerror = () => resolve(null);
     });
   }
+  const serializable = () => state.strokes
+    .filter((stroke) => !stroke.volatile)
+    .map(({ node, abs, ...stroke }) => stroke);
   function persist() {
     clearTimeout(state.saveTimer);
     state.saveTimer = setTimeout(() => {
       const data = {
         pageId,
+        version: 4,
         updatedAt: new Date().toISOString(),
-        strokes: state.strokes.map(({ node, ...stroke }) => stroke)
+        strokes: serializable()
       };
       try {
         if (state.db) {
           const transaction = state.db.transaction(STORE, 'readwrite');
-          transaction.objectStore(STORE).put(data, pageId);
+          transaction.objectStore(STORE).put(data, storageKey);
           transaction.onerror = () => toast('Could not save annotations locally');
         } else {
-          localStorage.setItem(`${DB_NAME}:${pageId}`, JSON.stringify(data));
+          localStorage.setItem(`${DB_NAME}:${storageKey}`, JSON.stringify(data));
         }
       } catch (_) {
         console.warn('Annotation save failed');
@@ -416,20 +646,23 @@
       }
     }, 80);
   }
+  const valid = (stroke) => stroke && Array.isArray(stroke.points) && stroke.points.length &&
+    (stroke.anchor === null || (stroke.anchor && typeof stroke.anchor.panel === 'string' && Array.isArray(stroke.anchor.path)));
   async function restore() {
     try {
       await openDB();
       const data = await readSaved();
-      if (data?.strokes) state.strokes = data.strokes;
+      if (data?.strokes) state.strokes = data.strokes.filter(valid);
     } catch (_) {
       try {
-        const data = JSON.parse(localStorage.getItem(`${DB_NAME}:${pageId}`) || 'null');
-        if (data?.strokes) state.strokes = data.strokes;
+        const data = JSON.parse(localStorage.getItem(`${DB_NAME}:${storageKey}`) || 'null');
+        if (data?.strokes) state.strokes = data.strokes.filter(valid);
       } catch (_) {}
     }
     render();
   }
 
+  /* ---------- toolbar dragging ---------- */
   let dragState = null;
   drag.addEventListener('pointerdown', (event) => {
     dragState = {
@@ -450,22 +683,41 @@
   drag.addEventListener('pointerup', () => { dragState = null; });
   drag.addEventListener('pointercancel', () => { dragState = null; });
 
-  window.addEventListener('resize', () => {
-    clearTimeout(state.resizeTimer);
-    state.resizeTimer = setTimeout(() => {
-      updateViewBox();
-      render();
-    }, 120);
-  });
+  /* ---------- keep strokes glued to their content ---------- */
+  let raf = 0;
+  const schedule = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; layout(); });
+  };
+  window.addEventListener('resize', schedule);
+  window.addEventListener('orientationchange', () => { schedule(); setTimeout(schedule, 300); });
+  window.addEventListener('load', schedule);
+  window.addEventListener('pageshow', schedule);
+  document.addEventListener('load', schedule, true);
+  document.addEventListener('animationend', schedule, true);    // pop-in animations scale the boxes while they run
+  document.addEventListener('transitionend', schedule, true);          // images finishing loading shift the layout
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.body);
   new MutationObserver((mutations) => {
-    if (mutations.every((mutation) =>
-      svg.contains(mutation.target) ||
-      mutation.target === svg ||
-      mutation.target.classList?.contains('annotation-toast'))) return;
-    clearTimeout(state.resizeTimer);
-    state.resizeTimer = setTimeout(updateViewBox, 120);
-  }).observe(document.body, { subtree: true, childList: true });
-  window.addEventListener('load', updateViewBox);
+    const relevant = mutations.some((m) =>
+      !(m.target.closest && m.target.closest('.annotation-toolbar, .annotation-toast')));
+    if (relevant) { schedule(); clearTimeout(state.lateTimer); state.lateTimer = setTimeout(schedule, 500); }                                  // tab switch, solution shown/hidden, math typeset...
+  }).observe(document.body, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ['hidden', 'class', 'style']
+  });
+
+  /* The exam is regenerated randomly: drop its (unsaved) notes when a new one is built */
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('#exam-btn')) {
+      state.strokes = state.strokes.filter((stroke) => !stroke.volatile);
+      state.undone = state.undone.filter((stroke) => !stroke.volatile);
+      render();
+    }
+  });
+
   window.addEventListener('keydown', (event) => {
     if ((event.ctrlKey || event.metaKey) &&
       event.key.toLowerCase() === 'z' &&
