@@ -72,7 +72,9 @@
 
   const styleEl = document.createElement('style');
   styleEl.textContent = `
-    html.annotation-writing.annotation-stylus .annotation-layer.is-active { pointer-events: none !important; }`;
+    html.annotation-writing.annotation-stylus .annotation-layer.is-active { pointer-events: none !important; }
+    html.annotation-writing, html.annotation-writing body { touch-action: none !important; }
+    html.annotation-writing .annotation-layer { touch-action: none !important; }`;
   document.head.append(styleEl);
 
   const toast = (message) => {
@@ -127,6 +129,7 @@
     svg.classList.toggle('is-active', writing);
     root.classList.toggle('annotation-writing', writing);
     if (!writing) {
+      state.lock = null;
       state.current = null;
       state.erasing = null;
     }
@@ -464,6 +467,7 @@
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     if (state.current || state.erasing !== null) return;
     event.preventDefault();
+    state.lock = { x: window.scrollX, y: window.scrollY, id: event.pointerId };
     try {
       (event.target instanceof Element ? event.target : svg).setPointerCapture(event.pointerId);
     } catch (_) {}
@@ -508,6 +512,7 @@
   }, { capture: true, passive: false });
 
   const finish = (event) => {
+    if (state.lock && (!event || event.pointerId === state.lock.id)) state.lock = null;
     if (state.erasing !== null && (!event || event.pointerId === state.erasing)) state.erasing = null;
     const current = state.current;
     if (!current) return;
@@ -544,6 +549,13 @@
     const pen = Array.from(event.changedTouches || []).some((t) => t.touchType === 'stylus');
     if (pen && event.cancelable) event.preventDefault();
   }, { capture: true, passive: false }));
+  /* Safety net: if a browser still starts scrolling while the pen is down, put the page back */
+  window.addEventListener('scroll', () => {
+    if (state.lock && (window.scrollX !== state.lock.x || window.scrollY !== state.lock.y)) {
+      window.scrollTo(state.lock.x, state.lock.y);
+    }
+  }, { passive: true });
+
   /* ---------- stylus mode: the finger scrolls by hand, the pen only writes ----------
      Native touch scrolling is off in writing mode (touch-action: none), so the pen can never scroll.
      Finger drags are turned into scrolling here (page, or a table / tab bar that scrolls sideways). */
