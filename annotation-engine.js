@@ -579,16 +579,17 @@
   const stopMomentum = () => { cancelAnimationFrame(finger.raf); finger.raf = 0; };
   /* Palm rejection: while the pen is writing (or has just written / is hovering), every touch is ignored */
   let lastPen = 0;
-  const penActive = () => Boolean(state.current) || state.erasing !== null || performance.now() - lastPen < 900;
+  const penActive = () => Boolean(state.current) || state.erasing !== null || performance.now() - lastPen < 250;
   const cancelFinger = () => {
     stopMomentum();
     if (finger.id !== null) { finger.id = null; finger.block = performance.now() + 350; }
   };
-  ['pointerdown', 'pointermove', 'pointerup', 'pointerover', 'pointerenter'].forEach((type) =>
+  ['pointerdown', 'pointermove', 'pointerup'].forEach((type) =>
     document.addEventListener(type, (event) => {
       if (event.pointerType !== 'pen') return;
+      if (type === 'pointermove' && !(event.buttons & 1)) return;   // hovering above the screen does not count
       lastPen = performance.now();
-      if (finger.id !== null) cancelFinger();                  // pen arrived: whatever the hand was doing is a palm
+      if (finger.id !== null) cancelFinger();                  // pen touched down: whatever the hand was doing is a palm
     }, true));
   document.addEventListener('pointerdown', (event) => {
     if (!fingerOn() || event.pointerType !== 'touch' || isToolbarEvent(event) || finger.id !== null) return;
