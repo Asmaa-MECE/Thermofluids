@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5f2">
+  <title>Energy Analysis of Closed Systems | Thermofluids</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../annotation.css">
+</head>
+<body data-mood="panic">
+
+<header class="ch-header">
+  <a class="back" href="../index.html">← All chapters</a>
+  <div class="ch-title">
+    <div>
+      <h1>Energy Analysis of Closed Systems</h1>
+      <span class="mood-tag tag">Panic mode</span>
+    </div>
+    <div class="ch-meme"><img src="../memes/panic.png" alt="" onerror="this.parentNode.textContent='😱'"></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Chapter sections">
+  <div class="tabs-inner" role="tablist">
+    <button class="tab" role="tab" data-tab="notes">Study notes</button>
+    <button class="tab" role="tab" data-tab="summary">Summary</button>
+    <button class="tab" role="tab" data-tab="mcq">MCQs</button>
+    <button class="tab" role="tab" data-tab="problems">Problems</button>
+    <button class="tab" role="tab" data-tab="hw">HW</button>
+    <button class="tab" role="tab" data-tab="exam">Exam</button>
+  </div>
+</nav>
+
+<main>
+<section class="panel" id="notes" role="tabpanel">
+  <h2>Study notes</h2>
+  <div class="note"><b>Sign convention:</b> heat <b>into</b> the system is positive and work done <b>by</b> the system is positive, so $Q-W=\Delta E$. Use <b>absolute</b> temperature and pressure in $PV=mRT$.</div>
+
+  <h3>1. Moving boundary work</h3>
+  <p>Boundary work happens when the boundary of a system moves under a force, as with the piston in a piston–cylinder. Two conditions are needed: a <b>force</b> acts on the boundary, and the boundary <b>moves</b>.</p>
+  <figure class="fig"><img src="img/ch4/piston.jpg" alt="Gas pressure P acting on a piston of area A."><figcaption>Gas pressure P acting on a piston of area A.</figcaption></figure>
+  <p>With $F=PA$ and $dV=A\,ds$:</p>
+  <div class="formula"><div>$$\delta W_b=F\,ds=PA\,ds=P\,dV$$</div><div>$$W_b=\int_1^2 P\,dV$$</div></div>
+  <ul>
+    <li>The area under the process curve on a P–V diagram is the boundary work.</li>
+    <li>Work is <b>path dependent</b>: different paths between the same states give different work.</li>
+    <li>Expansion: work is positive. Compression: work is negative (done on the system).</li>
+    <li>For a cycle, net work is the area enclosed on the P–V diagram, assuming a quasi-equilibrium process.</li>
+  </ul>
+  <figure class="fig"><img src="img/ch4/pv-area.jpg" alt="Area under the process curve = boundary work."><figcaption>Area under the process curve = boundary work.</figcaption></figure>
+  <figure class="fig"><img src="img/ch4/pv-cycle.jpg" alt="Net cycle work = enclosed area."><figcaption>Net cycle work = enclosed area.</figcaption></figure>
+
+  <h3>2. Boundary work for special processes</h3>
+  <p><b>Constant volume:</b> the boundary does not move.</p>
+  <div class="formula"><div>$$dV=0\ \Rightarrow\ W_b=0$$</div></div>
+  <p><b>Constant pressure:</b></p>
+  <div class="formula"><div>$$W_b=P(V_2-V_1)=mP(v_2-v_1)$$</div></div>
+  <p><b>Isothermal, ideal gas</b> ($PV=mRT$ is constant):</p>
+  <div class="formula"><div>$$W_b=P_1V_1\ln\frac{V_2}{V_1}=mRT\ln\frac{V_2}{V_1}=mRT\ln\frac{P_1}{P_2}$$</div></div>
+  <p><b>Polytropic</b> ($PV^n=C$):</p>
+  <div class="formula"><div>$$n\neq1:\quad W_b=\frac{P_2V_2-P_1V_1}{1-n}$$</div><div>$$\text{ideal gas: }W_b=\frac{mR(T_2-T_1)}{1-n}$$</div><div>$$n=1:\quad W_b=P_1V_1\ln\frac{V_2}{V_1}$$</div></div>
+
+  <h3>3. Spring-loaded boundary</h3>
+  <p>A linear spring force varies with displacement, so the gas pressure rises linearly with volume.</p>
+  <div class="formula"><div>$$F=kx$$</div><div>$$W_{spring}=\tfrac12 k\,(x_2^2-x_1^2)$$</div><div>$$x=\frac{\Delta V}{A}\qquad P_2=P_1+\frac{kx}{A}$$</div></div>
+  <p>The total work is the area of the trapezoid: the rectangle is work against the piston and atmosphere, and the triangle is work against the spring.</p>
+  <div class="formula"><div>$$W_b=\frac{P_1+P_2}{2}\,(V_2-V_1)$$</div></div>
+  <figure class="fig"><img src="img/ch4/ex4-4-spring.jpg" alt="Gas expanding against a linear spring (Example 4–4)."><figcaption>Gas expanding against a linear spring (Example 4–4).</figcaption></figure>
+
+  <h3>4. First law for closed systems</h3>
+  <p>Energy cannot be created or destroyed. It only crosses a boundary or changes form. A closed system has fixed mass: heat and work cross its boundary, mass does not.</p>
+  <div class="formula"><div>$$E_{in}-E_{out}=\Delta E_{system}$$</div><div>$$Q_{net,in}-W_{net,out}=\Delta E$$</div></div>
+  <figure class="fig"><img src="img/ch4/closed-system.jpg" alt="Energy crosses the boundary; no mass crosses."><figcaption>Energy crosses the boundary; no mass crosses.</figcaption></figure>
+  <div class="table-wrap"><table>
+    <tr><th>Interaction</th><th>Sign</th></tr>
+    <tr><td>Heat entering</td><td>$+Q$</td></tr>
+    <tr><td>Heat leaving</td><td>$-Q$</td></tr>
+    <tr><td>Work done by the system</td><td>$+W$</td></tr>
+    <tr><td>Work done on the system</td><td>$-W$</td></tr>
+  </table></div>
+  <div class="formula"><div>$$E=U+KE+PE$$</div><div>$$\Delta E=\Delta U+\Delta KE+\Delta PE$$</div></div>
+  <p>When kinetic and potential energy changes are negligible (a stationary system):</p>
+  <div class="formula"><div>$$Q-W=\Delta U=m(u_2-u_1)$$</div></div>
+  <div class="table-wrap"><table>
+    <tr><th>Form</th><th>Equation</th><th>Units</th></tr>
+    <tr><td>Total</td><td>$Q-W=\Delta E$</td><td>kJ</td></tr>
+    <tr><td>Rate</td><td>$\dot Q-\dot W=dE/dt$</td><td>kW</td></tr>
+    <tr><td>Per unit mass</td><td>$q-w=\Delta e$</td><td>kJ/kg</td></tr>
+    <tr><td>Differential</td><td>$\delta q-\delta w=de$</td><td></td></tr>
+  </table></div>
+  <ul>
+    <li><b>Adiabatic:</b> $Q=0$. Between two given states of a closed system, the net adiabatic work is the same for any path.</li>
+    <li><b>Cycle:</b> $\Delta E=0$, so $Q_{net}=W_{net}$.</li>
+    <li><b>Work</b> includes boundary, electrical ($W_e=VI\,\Delta t$) and shaft or paddle-wheel work.</li>
+  </ul>
+
+  <h3>5. Constant-pressure shortcut</h3>
+  <p>For a closed system in a quasi-equilibrium constant-pressure process, boundary work and $\Delta U$ combine into enthalpy:</p>
+  <div class="formula"><div>$$\Delta U+W_b=\Delta H$$</div><div>$$Q-W_{other}=H_2-H_1$$</div></div>
+  <div class="note">Use this <b>only</b> when pressure stays constant. Do not count $W_b$ again after you use $\Delta H$.</div>
+
+  <h3>6. Unrestrained (free) expansion</h3>
+  <p>When a gas or liquid expands into a vacuum inside a rigid tank, nothing is pushed, so $W=0$. If the tank is also insulated, $u_2=u_1$.</p>
+  <figure class="fig"><img src="img/ch4/ex4-6-partition.jpg" alt="Expansion into an evacuated space (Example 4–6)."><figcaption>Expansion into an evacuated space (Example 4–6).</figcaption></figure>
+
+  <h3>7. Specific heats</h3>
+  <p>Specific heat is the energy needed to raise the temperature of a unit mass by one degree. Units include kJ/(kg·K), kJ/(kg·°C) and Btu/(lbm·°F).</p>
+  <div class="formula"><div>$$c_v=\left(\frac{\partial u}{\partial T}\right)_v$$</div><div>$$c_p=\left(\frac{\partial h}{\partial T}\right)_p$$</div><div>$$h=u+Pv$$</div></div>
+  <p>$c_p$ is greater than $c_v$, because at constant pressure some of the energy also does expansion work.</p>
+
+  <h3>8. Internal energy and enthalpy of ideal gases</h3>
+  <p>For an ideal gas, $u$ depends only on temperature (Joule). Since $h=u+RT$, so does $h$.</p>
+  <div class="formula"><div>$$du=c_v(T)\,dT\qquad dh=c_p(T)\,dT$$</div><div>$$\Delta u=\int_{T_1}^{T_2}c_v(T)\,dT$$</div><div>$$\Delta h=\int_{T_1}^{T_2}c_p(T)\,dT$$</div></div>
+  <div class="note">$\Delta u=c_v\Delta T$ holds for an ideal gas in <b>any</b> process, not only at constant volume. $\Delta h=c_p\Delta T$ likewise.</div>
+
+  <h3>Three ways to find Δu and Δh</h3>
+  <p><b>1. Integrate the polynomial</b> (most detailed). The constants are tabulated for each gas.</p>
+  <div class="formula"><div>$$\bar c_p=a+bT+cT^2+dT^3\qquad \bar c_v=\bar c_p-R_u$$</div></div>
+  <p><b>2. Read the tables.</b> $u$ and $h$ are measured from $T_0=0$ K: kJ/kg for air, kJ/kmol for other gases. Then subtract.</p>
+  <p><b>3. Average specific heat</b>, good over a few hundred degrees or less.</p>
+  <div class="formula"><div>$$T_{avg}=\frac{T_1+T_2}{2}$$</div><div>$$\Delta u=c_{v,avg}(T_2-T_1)\qquad \Delta h=c_{p,avg}(T_2-T_1)$$</div></div>
+
+  <h3>Mayer relation and specific-heat ratio</h3>
+  <div class="formula"><div>$$c_p=c_v+R\qquad \bar c_p=\bar c_v+R_u$$</div><div>$$k=\frac{c_p}{c_v}$$</div></div>
+  <p>$k$ varies only mildly with temperature. $k\approx1.4$ for diatomic gases such as air, and $k\approx1.667$ for noble (monatomic) gases.</p>
+
+  <h3>9. Solids and liquids</h3>
+  <p>An incompressible substance has constant specific volume, so it has a single specific heat.</p>
+  <div class="formula"><div>$$c_p=c_v=c$$</div><div>$$\Delta u=c_{avg}(T_2-T_1)$$</div><div>$$\Delta h=\Delta u+v\,\Delta P$$</div></div>
+  <div class="table-wrap"><table>
+    <tr><th>Case</th><th>Enthalpy change</th></tr>
+    <tr><td>Solid</td><td>$\Delta h\approx\Delta u\approx c_{avg}\Delta T$</td></tr>
+    <tr><td>Liquid, constant pressure</td><td>$\Delta h\approx c_{avg}\Delta T$</td></tr>
+    <tr><td>Liquid, constant temperature</td><td>$\Delta h\approx v\,\Delta P$</td></tr>
+  </table></div>
+  <p>Compressed liquid, estimated from saturated liquid at the same temperature:</p>
+  <div class="formula"><div>$$h(T,P)\approx h_f(T)+v_f(T)\,[P-P_{sat}(T)]$$</div></div>
+  <figure class="fig"><img src="img/ch4/ex4-12-iron.jpg" alt="Two incompressible substances reaching equilibrium (Example 4–12)."><figcaption>Two incompressible substances reaching equilibrium (Example 4–12).</figcaption></figure>
+
+  <h3>10. Exam traps</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Question</th><th>Answer</th></tr>
+    <tr><td>Boundary work in a rigid tank?</td><td>Zero.</td></tr>
+    <tr><td>Is boundary work a property?</td><td>No. It depends on the path.</td></tr>
+    <tr><td>Work in free expansion?</td><td>Zero.</td></tr>
+    <tr><td>Constant-pressure heating with a heater?</td><td>$W_{e}+Q=\Delta H$ (signs by direction).</td></tr>
+    <tr><td>$c_v$ or $c_p$ for a sealed room?</td><td>$c_v$: the volume is constant.</td></tr>
+    <tr><td>Temperature in $PV=mRT$?</td><td>Kelvin or Rankine, with absolute pressure.</td></tr>
+    <tr><td>Does adiabatic mean isothermal?</td><td>No.</td></tr>
+    <tr><td>Units of kPa·m³?</td><td>kJ.</td></tr>
+  </table></div>
+  <div class="note"><b>Study strategy:</b> pick the system, sketch the P–V diagram, find both states (table or ideal gas), get the work from the path, then use $Q-W=\Delta U$.</div>
+</section>
+
+<section class="panel" id="summary" role="tabpanel" hidden>
+  <h2>Summary: processes</h2>
+  <p>One table to decide which work and energy equation to use.</p>
+
+  <h3>Boundary work by process</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Process</th><th>Condition</th><th>Boundary work</th></tr>
+    <tr><td>Constant volume</td><td>$V=C$</td><td>$0$</td></tr>
+    <tr><td>Constant pressure</td><td>$P=C$</td><td>$P(V_2-V_1)$</td></tr>
+    <tr><td>Isothermal ideal gas</td><td>$PV=C$</td><td>$P_1V_1\ln(V_2/V_1)$</td></tr>
+    <tr><td>Polytropic</td><td>$PV^n=C,\ n\neq1$</td><td>$(P_2V_2-P_1V_1)/(1-n)$</td></tr>
+    <tr><td>Linear spring</td><td>$P$ linear in $V$</td><td>$\frac{1}{2}(P_1+P_2)(V_2-V_1)$</td></tr>
+    <tr><td>Free expansion</td><td>Into vacuum</td><td>$0$</td></tr>
+  </table></div>
+
+  <h3>Energy balance by situation</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Situation</th><th>Balance</th></tr>
+    <tr><td>General stationary system</td><td>$Q-W=m(u_2-u_1)$</td></tr>
+    <tr><td>Rigid tank, no other work</td><td>$Q=m(u_2-u_1)$</td></tr>
+    <tr><td>Constant pressure</td><td>$Q-W_{other}=m(h_2-h_1)$</td></tr>
+    <tr><td>Insulated rigid tank with paddle wheel</td><td>$W_{in}=m(u_2-u_1)$</td></tr>
+    <tr><td>Insulated free expansion</td><td>$u_2=u_1$</td></tr>
+    <tr><td>Two bodies in an insulated tank</td><td>$\Delta U_A+\Delta U_B=0$</td></tr>
+    <tr><td>Cycle</td><td>$Q_{net}=W_{net}$</td></tr>
+  </table></div>
+
+  <h3>Where do u and h come from?</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Substance</th><th>Use</th></tr>
+    <tr><td>Water, R-134a</td><td>Property tables. In a mixture, $y=y_f+x\,y_{fg}$.</td></tr>
+    <tr><td>Ideal gas</td><td>Gas tables, polynomial, or $c_{avg}\Delta T$.</td></tr>
+    <tr><td>Solid or liquid</td><td>$\Delta u=c\,\Delta T$</td></tr>
+  </table></div>
+
+  <h3>Piston resting on stops</h3>
+  <p>Heating happens in two stages: first at constant volume until the pressure can lift the piston (no work), then at constant pressure.</p>
+  <figure class="fig"><img src="img/ch4/ex4-10-stops.jpg" alt="Piston on stops (Example 4–10)."><figcaption>Piston on stops (Example 4–10).</figcaption></figure>
+
+  <h3>Steps for any problem</h3>
+  <ul>
+    <li>State the system and what crosses its boundary.</li>
+    <li>Fix state 1 and state 2 with two independent properties each.</li>
+    <li>Find the mass: $m=V/v$ or $PV/RT$.</li>
+    <li>Find the work from the process path.</li>
+    <li>Apply the energy balance and check the sign of the answer.</li>
+  </ul>
+</section>
+
+<section class="panel" id="mcq" role="tabpanel" hidden>
+  <h2>Multiple choice questions</h2>
+  <p>Tap an answer to see if you got it right.</p>
+  <div id="mcq-list"></div>
+</section>
+
+<section class="panel" id="problems" role="tabpanel" hidden>
+  <h2>Problems</h2>
+  <p>Try each one on paper first, then open the solution.</p>
+  <div id="problem-list"></div>
+</section>
+
+<section class="panel" id="hw" role="tabpanel" hidden>
+  <h2>Homework</h2>
+  <p>HW 4 problems with full solutions. Try each one on paper first.</p>
+  <div id="hw-list"></div>
+</section>
+
+<section class="panel" id="exam" role="tabpanel" hidden>
+  <h2>Exam</h2>
+  <p id="exam-info"></p>
+  <button class="btn" id="exam-btn" type="button">Generate a new exam</button>
+  <div id="exam-out"></div>
+</section>
+
+</main>
+
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/auto-render.min.js"></script>
+<script src="chapter-4-data.js"></script>
+<script src="chapter.js"></script>
+<script src="chapter-4-hw.js"></script>
+<script src="../annotation-engine.js" defer></script>
+</body>
+</html>
